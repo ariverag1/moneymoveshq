@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="css/exhibits.css">
   <link rel="stylesheet" href="css/board-depth.css">
   <link rel="stylesheet" href="css/yorkie.css?v=2">
+  <link rel="stylesheet" href="css/asic-flyover.css">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-RPZBM20WEE"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -19,7 +20,8 @@
     gtag('config', 'G-RPZBM20WEE');
   </script>
 </head>
-<body>
+<body class="asic-site">
+  <canvas class="asic-flyover" aria-hidden="true"></canvas>
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="wrap header-inner">
@@ -41,6 +43,7 @@
         <div class="exhibit-intro" data-exhibit-language>
           <p class="eyebrow" data-es="Finanzas para la primera generación">Money skills for first-gen families</p>
           <h1 data-es="Te acaban de pagar. ¿Y ahora qué?">You just got paid. What happens next?</h1>
+          <button type="button" class="asic-motion" aria-pressed="false" aria-label="Pause chip flyover" hidden>Pause flyover</button>
         </div>
         <aside data-exhibit-language id="payday-demo" class="money-checkin paycheck-circuit" aria-labelledby="checkin-title">
           <div class="circuit-header">
@@ -231,5 +234,6 @@
   <script src="js/pointer-digits.js?v=3" defer></script>
   <script src="js/yorkie.js" defer></script>
   <script src="js/yorkie-scene.js?v=2" defer></script>
+  <script src="js/asic-flyover.js" defer></script>
 </body>
 </html>

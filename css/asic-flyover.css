@@ -1,0 +1,81 @@
+.asic-site {
+  color: #eef6fd;
+  background: #07131f;
+  isolation: isolate;
+}
+
+.asic-flyover {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 58% 35%, #173449, #07131f 75%);
+}
+
+.asic-site .site-header { background: #07131feb; border-color: #274858; }
+.asic-site .nav-contact { border-color: #4a6f83; }
+.asic-site .brand-hq, .asic-site .eyebrow { color: #b1f4dc; }
+.asic-site :focus-visible { outline-color: #b2f5d9; }
+.asic-site .resource :focus-visible, .asic-site .skip:focus-visible { outline-color: #20708f; }
+.asic-site .skip { color: #10233b; z-index: 10; }
+
+.asic-site .hero {
+  background: linear-gradient(180deg, #07131f38, #07131f7a 58%, #07131fbc);
+  border-color: #274858;
+}
+.asic-site .exhibit-intro {
+  width: fit-content;
+  padding: clamp(1rem, 2.2vw, 1.65rem);
+  border-radius: 8px;
+  background: linear-gradient(110deg, #07131fec 15%, #07131f9e 77%, #07131f65);
+}
+.asic-site .paycheck-circuit {
+  border: 1px solid #4d7a8b;
+  background: #10233bed;
+  box-shadow: 0 18px 45px #020910ad;
+}
+
+.asic-motion {
+  margin-top: .9rem;
+  padding: .55rem .7rem;
+  min-height: 2.75rem;
+  border: 1px solid #65958c;
+  color: #d2f8ea;
+  background: #132b3e;
+  border-radius: 5px;
+  font: 650 .875rem system-ui, sans-serif;
+  cursor: pointer;
+}
+
+.asic-motion:hover { background: #234557; }
+.asic-site .signal-divider { color: #b1f4dc; border-color: #406174; text-shadow: 0 1px 4px #000; }
+.asic-site .signal-sweep { stroke: #b1f4dc; }
+
+.asic-site .tanda-section {
+  background: linear-gradient(100deg, #07131fef 0%, #101e2ed1 48%, #0b1b2e85);
+  border-block: 1px solid #274858;
+}
+.asic-site .tanda-table { box-shadow: 0 16px 36px #050d18b0; }
+.asic-site #teach { background: #07131fd9; }
+.asic-site .topics article { border-color: #4a7283; }
+.asic-site :is(.section-heading, .topics, .about) p { color: #d6e4f0; }
+.asic-site .resources { background: #07131f65; border-color: #406174; }
+.asic-site .resource { background: #f8fbfbee; color: #10233b; border-color: #9cb6c7; }
+.asic-site .resource .eyebrow { color: #154b63; }
+.asic-site .about { background: #07131fea; }
+.asic-site .about-inner > div + div { border-color: #406174; }
+.asic-site .site-footer { background: #07131fee; border-top: 1px solid #274858; }
+.asic-site .blueprint-lens { opacity: 0; }
+.asic-site .blueprint-lens.is-active { opacity: .17; }
+
+@media print {
+  .asic-flyover, .asic-motion { display: none; }
+  .asic-site { color: #10233b; background: white; }
+  .asic-site :is(.site-header, .hero, .exhibit-intro, #teach, .about, .resources, .site-footer) {
+    color: #10233b;
+    background: white;
+  }
+  .asic-site :is(.section-heading, .topics, .about) p { color: #425670; }
+}
