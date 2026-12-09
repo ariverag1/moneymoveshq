@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="css/blueprint-lens.css">
   <link rel="stylesheet" href="css/exhibits.css">
   <link rel="stylesheet" href="css/board-depth.css">
-  <link rel="stylesheet" href="css/yorkie.css">
+  <link rel="stylesheet" href="css/yorkie.css?v=2">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-RPZBM20WEE"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -215,7 +215,10 @@
     <span class="yorkie-woof" aria-hidden="true" data-es="¡Guau!">Woof!</span>
     <button type="button" class="yorkie-hide" aria-label="Hide Yorkie mascot">×</button>
     <button type="button" class="yorkie-toggle" aria-pressed="false" aria-label="Yorkie bark sounds">
-      <img src="images/yorkie-mascot.webp" width="104" height="104" alt="">
+      <span class="yorkie-figure">
+        <img src="images/yorkie-mascot.webp" width="104" height="104" alt="">
+        <canvas class="yorkie-model" width="256" height="256" aria-hidden="true"></canvas>
+      </span>
       <span class="yorkie-sound">Bark sound off</span>
     </button>
   </aside>
@@ -227,5 +230,6 @@
   <script src="js/blueprint-lens.js" defer></script>
   <script src="js/pointer-digits.js?v=3" defer></script>
   <script src="js/yorkie.js" defer></script>
+  <script src="js/yorkie-scene.js" defer></script>
 </body>
 </html>
