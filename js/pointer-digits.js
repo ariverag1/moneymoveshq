@@ -1,6 +1,8 @@
 (() => {
   const trail = document.querySelector('.pointer-digits');
   const board = document.querySelector('.circuit-board');
+  const circuit = board.closest('.paycheck-circuit');
+  const blueprint = circuit.querySelector('.blueprint-toggle input');
   const wires = [...board.querySelectorAll('[data-wire]')];
   const wantsMotion = window.matchMedia('(any-hover: hover) and (any-pointer: fine) and (prefers-reduced-motion: no-preference)');
   let lastDigitAt = -Infinity;
@@ -35,7 +37,9 @@
 
     const digit = document.createElement('span');
     digit.textContent = String(Math.floor(Math.random() * 10));
-    const trace = board.contains(event.target) && closestTrace(event.clientX, event.clientY);
+    const flat = circuit.dataset.demo === 'routing'
+      || (!blueprint.checked && ['payday', 'repair'].includes(circuit.dataset.demo));
+    const trace = flat && board.contains(event.target) && closestTrace(event.clientX, event.clientY);
     const [start, middle, end] = trace || [];
     digit.style.left = `${start?.x ?? event.clientX + 8}px`;
     digit.style.top = `${start?.y ?? event.clientY + 12}px`;

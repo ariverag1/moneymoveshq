@@ -1,0 +1,124 @@
+.paycheck-circuit { --board-level-ms: 320ms; --copper: #b68654; }
+
+.circuit-stage {
+  position: relative;
+  min-width: 0;
+  perspective: 950px;
+}
+
+.paycheck-circuit .circuit-board,
+.paycheck-circuit:has(.blueprint-toggle input:checked) .circuit-board {
+  border: 0;
+  background: transparent;
+}
+
+.board-face {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border: 1px solid #63807c;
+  border-radius: 10px;
+  background:
+    radial-gradient(circle at var(--light-x, 46%) var(--light-y, 30%), #91d5be35, transparent 55%),
+    radial-gradient(circle, #688e8538 1px, transparent 1.5px) 0 0 / 12px 12px,
+    linear-gradient(138deg, #254b49, #102a37 72%);
+  box-shadow: 0 1px #a0a98d inset, 0 18px 26px #050e1b66;
+}
+
+.board-face::before, .board-face::after {
+  content: "";
+  position: absolute;
+  width: 10px;
+  aspect-ratio: 1;
+  border: 2px solid #9c9c72;
+  border-radius: 50%;
+  background: #0d2229;
+}
+.board-face::before { top: 9px; left: 9px; }
+.board-face::after { right: 9px; bottom: 9px; }
+
+.board-power {
+  position: absolute;
+  top: 11px;
+  right: 11px;
+  width: 7px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #8ee2bf;
+  box-shadow: 0 0 8px #78ecc5a0;
+}
+
+.circuit-board .circuit-wires { --trace: var(--copper); }
+.circuit-board .circuit-input, .circuit-board .circuit-terminal {
+  box-shadow: 0 2px 0 #0a1824, 0 3px 9px #09182755;
+}
+.circuit-board .circuit-input { border-color: #b68654; }
+.paycheck-circuit:has(.blueprint-toggle input:checked) .board-face {
+  background:
+    linear-gradient(#82bac459 1px, transparent 1px) 0 0 / 16px 16px,
+    linear-gradient(90deg, #82bac459 1px, transparent 1px) 0 0 / 16px 16px,
+    #183a54;
+}
+.circuit-stage .board-touch-hint { display: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .circuit-stage { padding: .8rem .45rem 1.15rem; touch-action: pan-y pinch-zoom; }
+  .circuit-stage .circuit-board {
+    --board-x: 15deg;
+    --board-y: -9deg;
+    transform-style: preserve-3d;
+    transform: rotateX(calc(var(--board-x) + var(--tilt-x, 0deg))) rotateY(calc(var(--board-y) + var(--tilt-y, 0deg)));
+    transition: transform var(--board-level-ms) cubic-bezier(.2,.7,.3,1);
+  }
+
+  .board-face {
+    transform: translateZ(-8px);
+    box-shadow: 0 1px #a0a98d inset, 0 4px #214845, 0 7px #132b36, 0 24px 30px #050e1b88;
+    transition: transform var(--board-level-ms) ease-out;
+  }
+  .circuit-board .circuit-wires {
+    transform: translateZ(0);
+    transition: transform var(--board-level-ms) ease-out;
+  }
+  .circuit-board .circuit-input, .circuit-board .circuit-terminal {
+    transform: translate(-50%, -50%) translateZ(5px);
+    transition: transform var(--board-level-ms) ease-out;
+  }
+
+  .paycheck-circuit:has(.blueprint-toggle input:checked) .circuit-board {
+    --board-x: 22deg;
+    --board-y: -12deg;
+  }
+  .paycheck-circuit:has(.blueprint-toggle input:checked) .board-face { transform: translateY(14px) translateZ(-30px); }
+  .paycheck-circuit:has(.blueprint-toggle input:checked) .circuit-wires { transform: translateZ(18px); }
+  .paycheck-circuit:has(.blueprint-toggle input:checked) .circuit-board :is(.circuit-input, .circuit-terminal) {
+    transform: translate(-50%, -50%) translateY(-14px) translateZ(45px);
+  }
+
+  .paycheck-circuit:is([data-demo="routing"], [data-demo="payday"], [data-demo="repair"]) .circuit-board {
+    transform: rotateX(0deg) rotateY(0deg);
+  }
+  .paycheck-circuit:is([data-demo="payday"], [data-demo="repair"]):has(.blueprint-toggle input:checked) .circuit-board {
+    transform: rotateX(calc(var(--board-x) + var(--tilt-x, 0deg))) rotateY(calc(var(--board-y) + var(--tilt-y, 0deg)));
+  }
+  .paycheck-circuit[data-demo="routing"]:has(.blueprint-toggle input:checked) .board-face { transform: translateZ(-8px); }
+  .paycheck-circuit[data-demo="routing"]:has(.blueprint-toggle input:checked) .circuit-wires { transform: translateZ(0); }
+  .paycheck-circuit[data-demo="routing"]:has(.blueprint-toggle input:checked) .circuit-board :is(.circuit-input, .circuit-terminal) {
+    transform: translate(-50%, -50%) translateZ(5px);
+  }
+
+  .paycheck-circuit[data-demo="routing"] .circuit-wires [data-wire="bills"] { animation-delay: var(--board-level-ms); }
+  .paycheck-circuit[data-demo="routing"] .circuit-wires [data-wire="savings"] { animation-delay: calc(var(--board-level-ms) + 170ms); }
+  .paycheck-circuit[data-demo="routing"] .circuit-wires [data-wire="investing"] { animation-delay: calc(var(--board-level-ms) + 340ms); }
+
+  .board-power { animation: board-heartbeat 1.35s ease-in-out 3; }
+}
+
+@keyframes board-heartbeat {
+  50% { box-shadow: 0 0 2px 3px #78ecc550, 0 0 15px #78ecc5; }
+}
+
+@media (pointer: coarse) and (prefers-reduced-motion: no-preference) {
+  .circuit-stage .board-touch-hint { display: block; margin: .75rem 0 0; font-size: .8rem; }
+}
+

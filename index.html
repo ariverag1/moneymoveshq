@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="css/circuit.css?v=2">
   <link rel="stylesheet" href="css/blueprint-lens.css">
   <link rel="stylesheet" href="css/exhibits.css">
+  <link rel="stylesheet" href="css/board-depth.css">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-RPZBM20WEE"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -50,17 +51,23 @@
           </div>
           <p class="circuit-instructions" data-es="Distribuye un sueldo de ejemplo de $1,000 y luego prueba una reparación de $200.">Route a sample $1,000 paycheck, then test a $200 car repair.</p>
           <div class="payday-workbench">
-            <div class="circuit-board">
-              <svg class="circuit-wires" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-                <path data-wire="bills" pathLength="100" d="M 22 50 H 40 L 51 18 H 78"/>
-                <path data-wire="savings" pathLength="100" d="M 22 50 H 78"/>
-                <path data-wire="investing" pathLength="100" d="M 22 50 H 40 L 51 82 H 78"/>
-                <path class="circuit-construction" d="M 22 4 V 96 M 40 4 V 96 M 51 4 V 96 M 66 4 V 96 M 3 18 H 97 M 3 50 H 97 M 3 82 H 97"/>
-              </svg>
-              <span class="circuit-input" data-es="Sueldo">Paycheck</span>
-              <button type="button" class="circuit-terminal" data-branch="bills" aria-controls="circuit-bills" aria-pressed="true"><span data-es="Gastos">Bills</span><span class="payday-amount" data-payday-amount="bills" hidden></span></button>
-              <button type="button" class="circuit-terminal" data-branch="savings" aria-controls="circuit-savings" aria-pressed="false"><span data-es="Ahorro">Savings</span><span class="payday-amount" data-payday-amount="savings" hidden></span></button>
-              <button type="button" class="circuit-terminal" data-branch="investing" aria-controls="circuit-investing" aria-pressed="false"><span data-es="Inversión">Investing</span><span class="payday-amount" data-payday-amount="investing" hidden></span></button>
+            <div class="circuit-stage">
+              <div class="circuit-board">
+                <div class="board-face" aria-hidden="true">
+                  <span class="board-power"></span>
+                </div>
+                <svg class="circuit-wires" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                  <path data-wire="bills" pathLength="100" d="M 22 50 H 40 L 51 18 H 78"/>
+                  <path data-wire="savings" pathLength="100" d="M 22 50 H 78"/>
+                  <path data-wire="investing" pathLength="100" d="M 22 50 H 40 L 51 82 H 78"/>
+                  <path class="circuit-construction" d="M 22 4 V 96 M 40 4 V 96 M 51 4 V 96 M 66 4 V 96 M 3 18 H 97 M 3 50 H 97 M 3 82 H 97"/>
+                </svg>
+                <span class="circuit-input" data-es="Sueldo">Paycheck</span>
+                <button type="button" class="circuit-terminal" data-branch="bills" aria-controls="circuit-bills" aria-pressed="true"><span data-es="Gastos">Bills</span><span class="payday-amount" data-payday-amount="bills" hidden></span></button>
+                <button type="button" class="circuit-terminal" data-branch="savings" aria-controls="circuit-savings" aria-pressed="false"><span data-es="Ahorro">Savings</span><span class="payday-amount" data-payday-amount="savings" hidden></span></button>
+                <button type="button" class="circuit-terminal" data-branch="investing" aria-controls="circuit-investing" aria-pressed="false"><span data-es="Inversión">Investing</span><span class="payday-amount" data-payday-amount="investing" hidden></span></button>
+              </div>
+              <p class="board-touch-hint" data-es="Desliza hacia los lados para inclinar la placa.">Swipe sideways to tilt the board.</p>
             </div>
             <div class="payday-console">
               <div class="payday-controls" hidden>
@@ -205,9 +212,10 @@
   </footer>
   <div class="pointer-digits" aria-hidden="true"></div>
   <script src="js/circuit.js" defer></script>
-  <script src="js/payday-demo.js?v=2" defer></script>
+  <script src="js/board-depth.js" defer></script>
+  <script src="js/payday-demo.js?v=3" defer></script>
   <script src="js/exhibits.js" defer></script>
   <script src="js/blueprint-lens.js" defer></script>
-  <script src="js/pointer-digits.js?v=2" defer></script>
+  <script src="js/pointer-digits.js?v=3" defer></script>
 </body>
 </html>

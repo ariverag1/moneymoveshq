@@ -48,17 +48,18 @@
       return;
     }
 
+    const levelTime = parseInt(getComputedStyle(circuit).getPropertyValue('--board-level-ms'), 10) || 0;
     circuit.dataset.demo = 'routing';
     let start;
     function count(timestamp) {
       start ??= timestamp;
       const elapsed = timestamp - start;
       allocations.forEach(({ display, amount }, index) => {
-        const arrival = 450 + index * 170;
+        const arrival = levelTime + 450 + index * 170;
         const progress = Math.max(0, Math.min(1, (elapsed - arrival) / 240));
         display.textContent = dollars.format(Math.round(progress * amount));
       });
-      if (elapsed >= 1030) finishPayday();
+      if (elapsed >= levelTime + 1030) finishPayday();
       else frame = requestAnimationFrame(count);
     }
     frame = requestAnimationFrame(count);
