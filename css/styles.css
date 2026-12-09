@@ -49,6 +49,44 @@ h1 { font-size: clamp(3rem, 7.2vw, 6.25rem); line-height: .96; letter-spacing: -
 .money-checkin dl div { display: grid; grid-template-columns: minmax(5rem, .7fr) 1.4fr; gap: .5rem; padding: .8rem 0; border-top: 1px solid #3e5268; }
 .money-checkin dt { font-weight: 660; }
 .money-checkin dd { margin: 0; color: #e1ecf4; line-height: 1.35; }
+.calculator-digits {
+  display: flex;
+  align-items: center;
+  gap: .35rem;
+  margin-top: .85rem;
+  padding-top: .9rem;
+  border-top: 1px solid #3e5268;
+  color: #a9cfdf;
+  font: 600 .875rem/1 ui-monospace, "SFMono-Regular", Consolas, monospace;
+}
+
+.calculator-digits span {
+  display: grid;
+  place-items: center;
+  width: 1.65rem;
+  height: 1.85rem;
+  border: 1px solid #3e5268;
+  border-radius: 4px;
+  background: #193149;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .calculator-digits span {
+    animation: digit-hop 800ms ease-in-out 450ms;
+  }
+
+  .calculator-digits span:nth-child(2) { animation-delay: 650ms; }
+  .calculator-digits span:nth-child(3) { animation-delay: 850ms; }
+  .calculator-digits span:nth-child(4) { animation-delay: 1050ms; }
+  .calculator-digits span:nth-child(5) { animation-delay: 1250ms; }
+  .calculator-digits span:nth-child(6) { animation-delay: 1450ms; }
+
+  @keyframes digit-hop {
+    0%, 100% { transform: translateY(0); }
+    45% { transform: translateY(-5px); color: #f0f9ff; border-color: #6694ac; }
+  }
+}
+
 .section { padding-block: clamp(3rem, 6vw, 5rem); }
 .section-heading p, .topics p, .resource p:not(.eyebrow), .about p { color: var(--muted); margin-top: .7rem; }
 .topics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; margin-top: 2rem; }
