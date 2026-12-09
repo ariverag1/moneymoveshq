@@ -5,7 +5,7 @@
 }
 
 .exhibit-intro { max-width: 55rem; }
-.exhibit-intro h1 { margin-block: .55rem 0; font-size: clamp(2.75rem, 6.4vw, 5.6rem); }
+.exhibit-question { margin-block: .55rem 0; font-size: clamp(2.75rem, 6.4vw, 5.6rem); line-height: .96; letter-spacing: -.075em; }
 .exhibit-options { display: flex; flex-wrap: wrap; gap: .4rem .9rem; align-items: center; }
 .language-toggle {
   cursor: pointer;

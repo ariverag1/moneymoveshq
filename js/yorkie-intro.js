@@ -3,6 +3,7 @@
   const stage = intro.querySelector('.yorkie-intro-stage');
   const art = intro.querySelector('.yorkie-intro-art');
   const scene = intro.querySelector('.yorkie-intro-scene');
+  const opening = intro.querySelector('.yorkie-opening-copy');
   const portrait = intro.querySelector('.yorkie-intro-portrait');
   const iris = intro.querySelector('.yorkie-intro-iris');
   const eye = intro.querySelector('.yorkie-intro-eye');
@@ -26,8 +27,8 @@
     const chipSize = size * parseFloat(style.getPropertyValue('--chip-size')) / 100;
     const landingScale = parseFloat(style.getPropertyValue('--asic-landing-scale'));
     camera = {
-      panX: size / 2 - pupilX,
-      panY: size / 2 - pupilY + stage.clientHeight * .03,
+      panX: stage.clientWidth / 2 - scene.offsetLeft + size / 2 - pupilX,
+      panY: stage.clientHeight / 2 - scene.offsetTop + size / 2 - pupilY,
       maxZoom: Math.max(stage.clientWidth, stage.clientHeight) * landingScale / Math.max(1, chipSize),
     };
   }
@@ -41,6 +42,7 @@
     const pan = ease(progress, .015, .32);
     const approach = ease(progress, .012, .91);
     const zoom = camera.maxZoom ** approach;
+    const openingOpacity = 1 - ease(progress, .015, .16);
     const irisBlend = ease(progress, .12, .39);
     const openReflection = ease(progress, .59, .85);
     const fadeToFlyover = ease(progress, .89, .998);
@@ -48,6 +50,8 @@
     // The portrait, iris and chip share one transform. Any point in the pupil
     // stays registered throughout the zoom, including when scrolling backward.
     scene.style.transform = `translate(${camera.panX * pan}px, ${camera.panY * pan}px) scale(${zoom})`;
+    opening.style.setProperty('--opening-opacity', openingOpacity);
+    opening.style.setProperty('--opening-visibility', openingOpacity > 0 ? 'visible' : 'hidden');
     portrait.style.visibility = progress > .87 ? 'hidden' : '';
     iris.style.opacity = cinematic ? irisBlend : 0;
     iris.style.visibility = progress > .87 ? 'hidden' : '';

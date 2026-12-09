@@ -8,11 +8,11 @@
   <link rel="stylesheet" href="css/styles.css?v=4">
   <link rel="stylesheet" href="css/circuit.css?v=2">
   <link rel="stylesheet" href="css/blueprint-lens.css">
-  <link rel="stylesheet" href="css/exhibits.css">
+  <link rel="stylesheet" href="css/exhibits.css?v=2">
   <link rel="stylesheet" href="css/board-depth.css">
   <link rel="stylesheet" href="css/yorkie.css?v=2">
   <link rel="stylesheet" href="css/asic-flyover.css?v=3">
-  <link rel="stylesheet" href="css/yorkie-intro.css?v=2">
+  <link rel="stylesheet" href="css/yorkie-intro.css?v=3">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-RPZBM20WEE"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -55,7 +55,13 @@
             <img class="yorkie-intro-die" src="images/yorkie-asic.webp" width="720" height="720" alt="" decoding="async">
           </div>
         </div>
-        <a class="yorkie-intro-enter" href="#hero">Explore the site <span aria-hidden="true">↓</span></a>
+        <div class="wrap yorkie-opening" data-exhibit-language>
+          <div class="yorkie-opening-copy">
+            <h1 data-es="Finanzas para familias de primera generación">Money skills for first&#8209;gen families</h1>
+            <p data-es="Reparte un sueldo de $1,000 y pon a prueba tus decisiones con una reparación de auto de $200.">Try a $1,000 paycheck and see how your choices hold up when a $200 car repair hits.</p>
+            <a class="yorkie-intro-enter" href="#payday-demo"><span data-es="Prueba el circuito del sueldo">Try the Paycheck Circuit</span><span aria-hidden="true"> →</span></a>
+          </div>
+        </div>
       </div>
     </div>
     <section id="hero" class="hero" tabindex="-1" data-blueprint-lens>
@@ -63,10 +69,10 @@
       <div class="wrap hero-inner exhibit-hero">
         <div class="exhibit-intro" data-exhibit-language>
           <p class="eyebrow" data-es="Finanzas para la primera generación">Money skills for first-gen families</p>
-          <h1 data-es="Te acaban de pagar. ¿Y ahora qué?">You just got paid. What happens next?</h1>
+          <h2 class="exhibit-question" data-es="Te acaban de pagar. ¿Y ahora qué?">You just got paid. What happens next?</h2>
           <button type="button" class="asic-motion" aria-pressed="false" aria-label="Pause chip flyover" hidden>Pause flyover</button>
         </div>
-        <aside data-exhibit-language id="payday-demo" class="money-checkin paycheck-circuit" aria-labelledby="checkin-title">
+        <aside data-exhibit-language id="payday-demo" tabindex="-1" class="money-checkin paycheck-circuit" aria-labelledby="checkin-title">
           <div class="circuit-header">
             <h2 id="checkin-title" data-es="El circuito del sueldo">The Paycheck Circuit</h2>
             <div class="exhibit-options">
@@ -255,7 +261,7 @@
   <script src="js/pointer-digits.js?v=3" defer></script>
   <script src="js/yorkie.js" defer></script>
   <script src="js/yorkie-scene.js?v=2" defer></script>
-  <script src="js/yorkie-intro.js?v=3" defer></script>
+  <script src="js/yorkie-intro.js?v=4" defer></script>
   <script src="js/asic-flyover.js?v=6" defer></script>
 </body>
 </html>

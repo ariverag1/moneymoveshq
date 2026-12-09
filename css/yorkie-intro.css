@@ -34,9 +34,9 @@
   --chip-size: 3.25%;
   position: absolute;
   top: 47%;
-  left: 50%;
+  left: 71%;
   translate: -50% -50%;
-  width: min(111vw, 87svh);
+  width: min(68vw, 86svh);
   aspect-ratio: 1;
   transform-origin: var(--pupil-x) var(--pupil-y);
 }
@@ -44,7 +44,9 @@
 .yorkie-intro-scene img { display: block; width: 100%; max-width: none; height: auto; }
 
 .yorkie-intro-scene .yorkie-intro-portrait {
-  mask-image: radial-gradient(ellipse 66% 65% at 50% 48%, #000 63%, #000e 87%, transparent);
+  mask-image: radial-gradient(ellipse 66% 65% at 50% 48%, #000 63%, #000e 87%, transparent),
+    linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask-composite: intersect;
 }
 
 .yorkie-intro-iris,
@@ -76,26 +78,75 @@
   mask-image: radial-gradient(ellipse closest-side, #000 var(--reflection-core, 61%), transparent var(--reflection-edge, 100%));
 }
 
-.yorkie-intro-enter {
-  position: absolute;
-  bottom: max(1.5rem, 13svh);
-  padding: .7rem 1rem;
-  border: 1px solid #699286;
-  border-radius: 999px;
-  background: #0a171bea;
-  color: #f1f9f7;
-  font-size: .875rem;
-  font-weight: 650;
+.yorkie-opening {
+  position: relative;
+  z-index: 1;
+  pointer-events: none;
 }
 
-.yorkie-intro-enter:hover { background: #17322f; }
-.yorkie-intro-enter span { margin-inline-start: .35em; color: #a8f4d7; }
+.yorkie-opening-copy {
+  width: min(44vw, 31rem);
+  opacity: var(--opening-opacity, 1);
+}
+
+.yorkie-opening-copy:focus-within {
+  opacity: 1;
+}
+
+.yorkie-opening h1 {
+  margin-block: 0 .9rem;
+  color: #f1f9f7;
+  font-size: clamp(2.5rem, 5.15vw, 5.2rem);
+  line-height: 1.02;
+  letter-spacing: -.06em;
+  text-wrap: balance;
+}
+
+.yorkie-opening p {
+  max-width: 31ch;
+  color: #cbdcde;
+  font-size: clamp(1rem, 1.7vw, 1.2rem);
+  line-height: 1.45;
+}
+
+.yorkie-intro-enter {
+  display: inline-flex;
+  align-items: center;
+  gap: .45em;
+  min-height: 2.75rem;
+  margin-top: 1.3rem;
+  padding: .65rem 1rem;
+  border: 1px solid #a8f4d7;
+  border-radius: 999px;
+  background: #a8f4d7;
+  color: #091a1b;
+  font-size: .875rem;
+  font-weight: 750;
+  pointer-events: auto;
+  visibility: var(--opening-visibility, visible);
+  text-decoration: none;
+}
+
+.yorkie-intro-enter:hover { background: #cbffed; }
 
 .yorkie-intro-visible .yorkie-mascot,
 .yorkie-intro-visible .pointer-digits { visibility: hidden; }
 
 @media (max-width: 42rem) {
-  .yorkie-intro-enter { bottom: max(1.6rem, 23svh); }
+  .yorkie-opening { align-self: start; padding-top: clamp(.9rem, 3svh, 1.9rem); }
+  .yorkie-opening-copy { width: min(100%, 28rem); margin-inline: auto; text-align: center; }
+  .yorkie-opening h1 { margin-bottom: .55rem; font-size: clamp(1.85rem, 7.7vw, 2.9rem); }
+  .yorkie-opening p { margin-inline: auto; }
+  .yorkie-intro-enter { margin-top: .85rem; }
+  .yorkie-intro-scene {
+    top: clamp(14rem, 52svh, 31rem);
+    left: 50%;
+    width: min(96vw, 41svh);
+  }
+}
+
+@media (max-width: 42rem) {
+  .yorkie-intro-stage { min-height: 23rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
