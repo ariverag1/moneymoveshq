@@ -1,0 +1,53 @@
+[data-blueprint-lens] {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+}
+
+[data-blueprint-lens] > .wrap {
+  position: relative;
+  z-index: 1;
+}
+
+[data-blueprint-lens]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(#2865860d 1px, transparent 1px),
+    linear-gradient(90deg, #2865860d 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.blueprint-lens {
+  position: absolute;
+  inset: 0 auto auto 0;
+  display: none;
+  width: 13rem;
+  aspect-ratio: 1;
+  border: 1px solid #4a87a26b;
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(var(--lens-x, 0px), var(--lens-y, 0px)) translate(-50%, -50%);
+  background:
+    linear-gradient(#32668035, #32668035) center / 1px 16px no-repeat,
+    linear-gradient(#32668035, #32668035) center / 16px 1px no-repeat,
+    radial-gradient(circle, transparent 52%, #f6fbfe88 72%),
+    repeating-linear-gradient(0deg, #2865861a 0 1px, transparent 1px 16px),
+    repeating-linear-gradient(90deg, #2865861a 0 1px, transparent 1px 16px),
+    repeating-linear-gradient(0deg, #2865863d 0 1px, transparent 1px 48px),
+    repeating-linear-gradient(90deg, #2865863d 0 1px, transparent 1px 48px),
+    #e6f2f9;
+  box-shadow: 0 0 0 4px #ffffff80, 0 8px 22px #28496617, inset 0 0 18px #ffffff;
+}
+
+@media (any-hover: hover) and (any-pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .blueprint-lens {
+    display: block;
+    transition: opacity 140ms ease-out;
+  }
+
+  .blueprint-lens.is-active { opacity: 1; }
+}
