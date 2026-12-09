@@ -2,6 +2,7 @@
   color: #eef6fd;
   background: #07131f;
   isolation: isolate;
+  --asic-landing-scale: 1.2;
 }
 
 .asic-background {
@@ -11,10 +12,29 @@
   height: 100%;
   z-index: -1;
   pointer-events: none;
-  background: radial-gradient(ellipse at 58% 35%, #173449, #07131f 75%);
+  overflow: clip;
+  background: #081218;
 }
 
-.asic-background canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.asic-photo {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  width: calc(max(100%, 100svh) * var(--asic-landing-scale));
+  aspect-ratio: 1;
+}
+
+.asic-photo img { display: block; width: 100%; height: auto; }
+.asic-signals { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+.asic-background::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  background: linear-gradient(100deg, #070d15ab, #07131f1f 60%, #07131f55);
+  opacity: var(--asic-scrim, .65);
+}
 
 .asic-site .site-header { background: #07131feb; border-color: #274858; }
 .asic-site .nav-contact { border-color: #4a6f83; }

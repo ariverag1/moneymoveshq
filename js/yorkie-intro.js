@@ -24,10 +24,11 @@
     const pupilX = size * parseFloat(style.getPropertyValue('--pupil-x')) / 100;
     const pupilY = size * parseFloat(style.getPropertyValue('--pupil-y')) / 100;
     const chipSize = size * parseFloat(style.getPropertyValue('--chip-size')) / 100;
+    const landingScale = parseFloat(style.getPropertyValue('--asic-landing-scale'));
     camera = {
       panX: size / 2 - pupilX,
       panY: size / 2 - pupilY + stage.clientHeight * .03,
-      maxZoom: Math.max(stage.clientWidth, stage.clientHeight) * 1.2 / Math.max(1, chipSize),
+      maxZoom: Math.max(stage.clientWidth, stage.clientHeight) * landingScale / Math.max(1, chipSize),
     };
   }
 
