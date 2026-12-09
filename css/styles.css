@@ -45,31 +45,6 @@ h1 { font-size: clamp(3rem, 7.2vw, 6.25rem); line-height: .96; letter-spacing: -
 .money-checkin { background: var(--ink); color: white; padding: clamp(1.35rem, 3.4vw, 2.4rem); border-radius: 16px; box-shadow: 0 18px 42px #17344c24; }
 .money-checkin h2 { font-size: 1.45rem; letter-spacing: -.025em; }
 .money-checkin p { color: #cadce9; margin-top: .5rem; }
-.money-checkin dl { margin: 1.35rem 0 0; }
-.money-checkin dl div { display: grid; grid-template-columns: minmax(5rem, .7fr) 1.4fr; gap: .5rem; padding: .8rem 0; border-top: 1px solid #3e5268; }
-.money-checkin dt { font-weight: 660; }
-.money-checkin dd { margin: 0; color: #e1ecf4; line-height: 1.35; }
-.calculator-digits {
-  display: flex;
-  align-items: center;
-  gap: .35rem;
-  margin-top: .85rem;
-  padding-top: .9rem;
-  border-top: 1px solid #3e5268;
-  color: #a9cfdf;
-  font: 600 .875rem/1 ui-monospace, "SFMono-Regular", Consolas, monospace;
-}
-
-.calculator-digits span {
-  display: grid;
-  place-items: center;
-  width: 1.65rem;
-  height: 1.85rem;
-  border: 1px solid #3e5268;
-  border-radius: 4px;
-  background: #193149;
-}
-
 .pointer-digits {
   position: fixed;
   inset: 0;

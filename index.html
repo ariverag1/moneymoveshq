@@ -5,7 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Practical financial education and workshops for first-generation professionals. Start with the First-Gen Wealth Blueprint from MoneyMovesHQ.">
   <title>MoneyMovesHQ | First-generation financial education</title>
-  <link rel="stylesheet" href="css/styles.css?v=3">
+  <link rel="stylesheet" href="css/styles.css?v=4">
+  <link rel="stylesheet" href="css/circuit.css">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-RPZBM20WEE"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -37,20 +38,40 @@
           <p class="hero-description">Make a plan for what you earn, what you save, and what you invest. Start with habits you can keep when life gets busy.</p>
           <a class="button" href="#starter">Explore the free guide</a>
         </div>
-        <aside class="money-checkin" aria-labelledby="checkin-title">
-          <h2 id="checkin-title">Your monthly money check-in</h2>
-          <p>Three questions to ask on payday.</p>
-          <dl>
-            <div><dt>Income</dt><dd>What came in?</dd></div>
-            <div><dt>Expenses</dt><dd>What’s already committed?</dd></div>
-            <div><dt>Goals</dt><dd>What can I set aside?</dd></div>
-          </dl>
-          <div class="calculator-digits" aria-hidden="true">
-            <span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span>
+        <aside class="money-checkin paycheck-circuit" aria-labelledby="checkin-title">
+          <div class="circuit-header">
+            <h2 id="checkin-title">The paycheck circuit</h2>
+            <label class="blueprint-toggle"><input type="checkbox"> Blueprint view</label>
+          </div>
+          <p>Choose a branch to see where a paycheck can go.</p>
+          <div class="circuit-board">
+            <svg class="circuit-wires" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+              <path data-wire="bills" pathLength="100" d="M 22 50 H 40 L 51 18 H 78"/>
+              <path data-wire="savings" pathLength="100" d="M 22 50 H 78"/>
+              <path data-wire="investing" pathLength="100" d="M 22 50 H 40 L 51 82 H 78"/>
+              <path class="circuit-construction" d="M 22 4 V 96 M 40 4 V 96 M 51 4 V 96 M 66 4 V 96 M 3 18 H 97 M 3 50 H 97 M 3 82 H 97"/>
+            </svg>
+            <span class="circuit-input">Paycheck</span>
+            <button type="button" class="circuit-terminal" data-branch="bills" aria-controls="circuit-bills" aria-pressed="true">Bills</button>
+            <button type="button" class="circuit-terminal" data-branch="savings" aria-controls="circuit-savings" aria-pressed="false">Savings</button>
+            <button type="button" class="circuit-terminal" data-branch="investing" aria-controls="circuit-investing" aria-pressed="false">Investing</button>
+          </div>
+          <div class="circuit-readout" aria-live="polite" aria-atomic="true">
+            <p id="circuit-bills"><strong>Bills.</strong> Set aside what’s due before your next payday, such as rent, utilities, and minimum payments.</p>
+            <p id="circuit-savings" hidden><strong>Savings.</strong> Put $25 from each of four paychecks into savings and you’ll have $100 set aside.</p>
+            <p id="circuit-investing" hidden><strong>Investing.</strong> Check which retirement options you have through work and how contributions would fit into your paycheck.</p>
           </div>
         </aside>
       </div>
     </section>
+
+    <div class="wrap signal-divider">
+      <svg viewBox="0 0 120 24" aria-hidden="true">
+        <path class="signal-line" d="M0 12 H33 V4 H54 V20 H75 V12 H120"/>
+        <path class="signal-sweep" pathLength="100" d="M0 12 H33 V4 H54 V20 H75 V12 H120"/>
+      </svg>
+      <p>Work ethic builds income. Systems build wealth.</p>
+    </div>
 
     <section id="teach" class="section">
       <div class="wrap">
@@ -73,6 +94,11 @@
           <p class="eyebrow">Free starter guide</p>
           <h2>The First-Gen<br>Wealth Blueprint</h2>
           <p>A seven-step starting point for building better money habits, understanding the basics, and choosing your next action.</p>
+          <div class="guide-layers">
+            <details><summary>Build habits</summary><p>Pick a regular time to review what came in and what’s due.</p></details>
+            <details><summary>Know your numbers</summary><p>List your take-home pay, recurring bills, and upcoming expenses.</p></details>
+            <details><summary>Take a first step</summary><p>Choose one goal and decide what you’ll set aside on your next payday.</p></details>
+          </div>
           <a class="button" href="mailto:hello@moneymoveshq.net?subject=First-Gen%20Wealth%20Blueprint">Request the guide</a>
         </article>
         <article class="resource workshop" id="speaking">
@@ -88,7 +114,7 @@
       <div class="wrap about-inner">
         <div>
           <h2>About MoneyMovesHQ</h2>
-          <p>MoneyMovesHQ helps first-generation students and professionals build practical systems for work and money. Work ethic builds income. Systems build wealth.</p>
+          <p>MoneyMovesHQ helps first-generation students and professionals build practical systems for work and money.</p>
         </div>
         <div id="project">
           <h3>Independent project</h3>
@@ -105,6 +131,7 @@
     </div>
   </footer>
   <div class="pointer-digits" aria-hidden="true"></div>
-  <script src="js/pointer-digits.js" defer></script>
+  <script src="js/circuit.js" defer></script>
+  <script src="js/pointer-digits.js?v=2" defer></script>
 </body>
 </html>

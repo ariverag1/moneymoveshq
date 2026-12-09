@@ -1,0 +1,68 @@
+.paycheck-circuit { --trace: #526b83; --signal: #9decdf; }
+.circuit-header { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem 1rem; justify-content: space-between; }
+.blueprint-toggle { display: inline-flex; align-items: center; gap: .45rem; min-height: 2.75rem; font-size: .875rem; color: #e1ecf4; cursor: pointer; }
+.blueprint-toggle input { accent-color: var(--signal); width: 1rem; height: 1rem; margin: 0; }
+.circuit-board {
+  position: relative;
+  height: 12rem;
+  margin-block: .8rem;
+  border: 1px solid #49617a;
+  border-radius: 8px;
+  background: radial-gradient(circle, #334e67 1px, transparent 1px) 0 0 / 14px 14px, #132a43;
+}
+.paycheck-circuit:has(.blueprint-toggle input:checked) .circuit-board {
+  background: repeating-linear-gradient(0deg, transparent 0 15px, #52739277 15px 16px),
+              repeating-linear-gradient(90deg, #15314a 0 15px, #52739277 15px 16px);
+}
+.circuit-wires { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.circuit-wires path { fill: none; stroke: var(--trace); stroke-width: 2; vector-effect: non-scaling-stroke; }
+.circuit-wires [data-wire].active { stroke: var(--signal); }
+.circuit-wires .circuit-construction { opacity: 0; stroke-width: 1; stroke-dasharray: 3 4; }
+.paycheck-circuit:has(.blueprint-toggle input:checked) .circuit-construction { opacity: .8; }
+.circuit-input, .circuit-terminal {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+  font: 650 .875rem/1 system-ui, sans-serif;
+  color: #edf8ff;
+  background: #19364e;
+  border: 1px solid #6a849e;
+  border-radius: 4px;
+}
+.circuit-input { top: 50%; left: 20%; padding: .65rem .45rem; }
+.circuit-terminal { left: 78%; min-height: 2.75rem; padding: .6rem .55rem; cursor: pointer; }
+.circuit-terminal[data-branch="bills"] { top: 18%; }
+.circuit-terminal[data-branch="savings"] { top: 50%; }
+.circuit-terminal[data-branch="investing"] { top: 82%; }
+.circuit-terminal:is(:hover, :focus-visible, [aria-pressed="true"]) {
+  color: #edfff9;
+  border-color: var(--signal);
+  background: #20514f;
+}
+.paycheck-circuit :focus-visible { outline-color: var(--signal); }
+.circuit-readout { min-height: 5.2em; padding: .65rem .8rem; border-left: 2px solid var(--signal); background: #0d2035; }
+.circuit-readout p { margin: 0; font-size: .95rem; }
+.circuit-readout strong { color: #eafff9; }
+
+.signal-divider { display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; padding-block: 1.1rem; border-bottom: 1px solid var(--line); color: var(--accent); }
+.signal-divider p { font-weight: 650; }
+.signal-divider svg { width: 7.5rem; height: 1.5rem; }
+.signal-divider path { fill: none; stroke-width: 2.25; }
+.signal-line { stroke: #89acbd; }
+.signal-sweep { stroke: var(--accent); stroke-dasharray: 19 81; opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .signal-divider.is-visible .signal-sweep { animation: scope-sweep 1s linear; }
+}
+@keyframes scope-sweep {
+  from { stroke-dashoffset: 19; opacity: 1; }
+  90% { opacity: 1; }
+  to { stroke-dashoffset: -100; opacity: 0; }
+}
+
+.guide-layers { display: grid; gap: .38rem; margin-top: 1.15rem; }
+.guide-layers details { padding: .55rem .8rem; background: #edf5fa; border: 1px solid var(--line); border-left: 3px solid #487a91; border-radius: 4px; }
+.guide-layers details:nth-child(1) { margin-inline-end: 1.4rem; }
+.guide-layers details:nth-child(2) { margin-inline: .7rem; }
+.guide-layers details:nth-child(3) { margin-inline-start: 1.4rem; }
+.guide-layers summary { min-height: 1.65rem; color: var(--accent); font-weight: 660; cursor: pointer; }
+.guide-layers details p { font-size: .93rem; }
