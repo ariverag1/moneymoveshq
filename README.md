@@ -64,3 +64,7 @@ Replace `YOUR_USERNAME` and `YOUR_REPOSITORY` with your GitHub account and repos
    - Build command: leave blank
    - Publish directory: `.`
 6. Deploy the site.
+
+## Mascot audio
+
+The Yorkie uses a shortened, volume-adjusted version of [Small Alert Bark by LittleBigSounds](https://freesound.org/people/LittleBigSounds/sounds/163459/), released under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
