@@ -20,6 +20,8 @@
   const base = [];
   const raised = [];
   const signalRoutes = [];
+  const crossings = [];
+  const crossingRows = [[9, 23], [31, 45.5], [53, 68], [75, 90.6], [97, 105]];
   const point = (x, z, y = 0) => [x, y, z];
 
   function face(target, points, fill, stroke = null) {
@@ -30,8 +32,8 @@
     face(target, [point(x, z, y), point(x + w, z, y), point(x + w, z + d, y), point(x, z + d, y)], fill, stroke);
   }
 
-  function route(points, color, channel = null) {
-    const vertices = points.map(([x, z]) => point(x, z, .015));
+  function route(points, color, channel = null, elevation = .015) {
+    const vertices = points.map(([x, z]) => point(x, z, elevation));
     face(base, vertices, null, color);
     if (!channel) return;
     const distances = [0];
@@ -39,7 +41,7 @@
       const previous = vertices[index];
       distances.push(distances.at(-1) + Math.hypot(vertex[0] - previous[0], vertex[2] - previous[2]));
     });
-    signalRoutes.push({ vertices, distances, length: distances.at(-1), channel });
+    return { vertices, distances, length: distances.at(-1), channel };
   }
 
   function block(x, z, w, d, height, top) {
@@ -103,14 +105,20 @@
     route([[x, 7], [x, bend], [x + 6, bend + 6], [right - 8, bend + 6],
       [right, bend + 14], [right, 124]], bus % 3 === 0 ? '#9edbc6' : '#b28663');
   }
-  // Route these lanes through the open channels so pulses stay clear of raised blocks.
-  for (let lane = 0; lane < 5; lane += 1) {
-    for (const side of [-1, 1]) {
-      const x = side * (6 + lane * .34);
-      const jog = side * 0.6;
-      for (let z = 9; z <= 99; z += 22) {
-        route([[x, z], [x, z + 5], [x + jog, z + 6], [x + jog, z + 15],
+  // The cross-die traces span above routing channels between the raised blocks.
+  for (const [z, crossZ] of crossingRows) {
+    const crossDie = route([[-9, crossZ], [9, crossZ]], '#a77c51', 'cross-die', .085);
+    for (let lane = 0; lane < 5; lane += 1) {
+      for (const side of [-1, 1]) {
+        const x = side * (6 + lane * .34);
+        const jog = side * .6;
+        const vertical = route([[x, z], [x, z + 5], [x + jog, z + 6], [x + jog, z + 15],
           [x, z + 16], [x, z + 21]], lane % 2 ? '#9c7655' : '#527e79', `${side}:${z}`);
+        signalRoutes.push(vertical);
+        const afterElbow = Math.max(0, crossZ - z - 15);
+        const verticalDistance = crossZ - z + (1 + afterElbow) * (Math.hypot(.6, 1) - 1);
+        const crossX = x + jog * (1 - afterElbow);
+        crossings.push({ vertical, verticalDistance, crossDie, horizontalDistance: crossX + 9 });
       }
     }
   }
@@ -299,6 +307,26 @@
     else queueBurst(1100 + Math.random() * 2600);
   }
 
+  function crossingPulses(now) {
+    if (Math.random() >= .65) return [];
+    const { toCamera, toScreen } = projection;
+    const visible = crossings.filter(({ vertical, verticalDistance }) => {
+      const vertex = toCamera(pointAlong(vertical, verticalDistance));
+      if (vertex[2] < 1) return false;
+      const [x, y] = toScreen(vertex);
+      return x > width * .12 && x < width * .88 && y > height * .35 && y < height * .88;
+    });
+    if (!visible.length) return [];
+
+    const { vertical, verticalDistance, crossDie, horizontalDistance } = visible[Math.floor(Math.random() * visible.length)];
+    // Both heads reach the intersection halfway through their runs.
+    return [[vertical, verticalDistance, '#83f5d6'], [crossDie, horizontalDistance, '#f0bc7d']]
+      .map(([route, distance, color]) => {
+        const halfRun = Math.min(3.4, distance, route.length - distance);
+        return { route, from: distance - halfRun, run: halfRun * 2, start: now + 80, duration: 1090, color };
+      });
+  }
+
   function queueBurst(delay) {
     timer = setTimeout(() => {
       timer = undefined;
@@ -325,6 +353,14 @@
       }
 
       const now = performance.now();
+      pulses = crossingPulses(now);
+      const occupiedRoutes = new Set(pulses.map(pulse => pulse.route));
+      for (const [key, routes] of channels) {
+        const free = routes.filter(candidate => !occupiedRoutes.has(candidate.route));
+        if (free.length) channels.set(key, free);
+        else channels.delete(key);
+      }
+
       for (let burst = 0; burst < 2 && channels.size; burst += 1) {
         const groups = [...channels.entries()];
         const largest = Math.max(...groups.map(([, routes]) => routes.length));
@@ -332,7 +368,7 @@
         const [key, routes] = candidates[Math.floor(Math.random() * candidates.length)];
         const color = burst === 0 ? '#83f5d6' : '#f0bc7d';
         const duration = 950 + Math.random() * 260;
-        for (let lane = 0; lane < 3 && routes.length; lane += 1) {
+        for (let lane = 0; lane < 3 && routes.length && pulses.length < 6; lane += 1) {
           const [{ route, from }] = routes.splice(Math.floor(Math.random() * routes.length), 1);
           pulses.push({ route, from, run: Math.min(8, route.length - from), start: now + burst * 250 + lane * 63,
             duration, color });
