@@ -6,7 +6,7 @@
   <meta name="description" content="Practical financial education and workshops for first-generation professionals. Start with the First-Gen Wealth Blueprint from MoneyMovesHQ.">
   <title>MoneyMovesHQ | First-generation financial education</title>
   <link rel="stylesheet" href="css/styles.css?v=4">
-  <link rel="stylesheet" href="css/circuit.css">
+  <link rel="stylesheet" href="css/circuit.css?v=2">
   <link rel="stylesheet" href="css/blueprint-lens.css">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-RPZBM20WEE"></script>
   <script>
@@ -40,12 +40,12 @@
           <p class="hero-description">Make a plan for what you earn, what you save, and what you invest. Start with habits you can keep when life gets busy.</p>
           <a class="button" href="#starter">Explore the free guide</a>
         </div>
-        <aside class="money-checkin paycheck-circuit" aria-labelledby="checkin-title">
+        <aside id="payday-demo" class="money-checkin paycheck-circuit" aria-labelledby="checkin-title">
           <div class="circuit-header">
             <h2 id="checkin-title">The paycheck circuit</h2>
             <label class="blueprint-toggle"><input type="checkbox"> Blueprint view</label>
           </div>
-          <p>Choose a branch to see where a paycheck can go.</p>
+          <p>Route a sample $1,000 paycheck, then test a $200 car repair.</p>
           <div class="circuit-board">
             <svg class="circuit-wires" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
               <path data-wire="bills" pathLength="100" d="M 22 50 H 40 L 51 18 H 78"/>
@@ -54,9 +54,21 @@
               <path class="circuit-construction" d="M 22 4 V 96 M 40 4 V 96 M 51 4 V 96 M 66 4 V 96 M 3 18 H 97 M 3 50 H 97 M 3 82 H 97"/>
             </svg>
             <span class="circuit-input">Paycheck</span>
-            <button type="button" class="circuit-terminal" data-branch="bills" aria-controls="circuit-bills" aria-pressed="true">Bills</button>
-            <button type="button" class="circuit-terminal" data-branch="savings" aria-controls="circuit-savings" aria-pressed="false">Savings</button>
-            <button type="button" class="circuit-terminal" data-branch="investing" aria-controls="circuit-investing" aria-pressed="false">Investing</button>
+            <button type="button" class="circuit-terminal" data-branch="bills" aria-controls="circuit-bills" aria-pressed="true">Bills<span class="payday-amount" data-payday-amount="bills" hidden></span></button>
+            <button type="button" class="circuit-terminal" data-branch="savings" aria-controls="circuit-savings" aria-pressed="false">Savings<span class="payday-amount" data-payday-amount="savings" hidden></span></button>
+            <button type="button" class="circuit-terminal" data-branch="investing" aria-controls="circuit-investing" aria-pressed="false">Investing<span class="payday-amount" data-payday-amount="investing" hidden></span></button>
+          </div>
+          <div class="payday-controls" hidden>
+            <button type="button" id="run-payday">Run payday</button>
+            <div class="repair-controls" hidden>
+              <label for="repair-fund">Emergency fund at time of repair</label>
+              <select id="repair-fund">
+                <option value="300">$300 saved</option>
+                <option value="50">$50 saved</option>
+              </select>
+              <button type="button" id="run-repair">Test $200 repair</button>
+            </div>
+            <p id="payday-status" class="payday-status" role="status"></p>
           </div>
           <div class="circuit-readout" aria-live="polite" aria-atomic="true">
             <p id="circuit-bills"><strong>Bills.</strong> Set aside what’s due before your next payday, such as rent, utilities, and minimum payments.</p>
@@ -135,6 +147,7 @@
   </footer>
   <div class="pointer-digits" aria-hidden="true"></div>
   <script src="js/circuit.js" defer></script>
+  <script src="js/payday-demo.js" defer></script>
   <script src="js/blueprint-lens.js" defer></script>
   <script src="js/pointer-digits.js?v=2" defer></script>
 </body>

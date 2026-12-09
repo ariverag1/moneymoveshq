@@ -66,3 +66,70 @@
 .guide-layers details:nth-child(3) { margin-inline-start: 1.4rem; }
 .guide-layers summary { min-height: 1.65rem; color: var(--accent); font-weight: 660; cursor: pointer; }
 .guide-layers details p { font-size: .93rem; }
+
+.payday-controls {
+  margin-bottom: .85rem;
+}
+
+.payday-controls button, .payday-controls select {
+  font: inherit;
+  min-height: 2.75rem;
+  padding: .5rem .65rem;
+  border: 1px solid #718aa1;
+  border-radius: 5px;
+  color: #edf8ff;
+  background: #19364e;
+}
+
+.payday-controls button { cursor: pointer; font-weight: 700; }
+.payday-controls button:hover { background-color: #264866; }
+
+.payday-controls #run-payday {
+  background: var(--signal);
+  color: #102c35;
+  border-color: var(--signal);
+  box-shadow: 0 3px #477f77;
+}
+
+.payday-controls #run-payday:hover { background: #c1f8ed; }
+.payday-controls #run-payday:active { box-shadow: none; transform: translateY(2px); }
+.payday-controls #run-payday[aria-disabled="true"] { opacity: .75; cursor: wait; }
+.payday-controls #run-repair { border-color: #f4ba73; color: #ffdcac; }
+.repair-controls:not([hidden]) { display: flex; flex-wrap: wrap; gap: .45rem .55rem; align-items: center; margin-top: .85rem; }
+.repair-controls label { flex-basis: 100%; font-size: .875rem; color: #e1ecf4; }
+
+.payday-amount:not([hidden]) {
+  display: block;
+  margin-top: .28rem;
+  font: 650 .83rem/1 ui-monospace, monospace;
+  color: var(--signal);
+  font-variant-numeric: tabular-nums;
+}
+
+.payday-controls .payday-status { font-size: .9rem; }
+.payday-controls .payday-status:empty { margin: 0; }
+.payday-controls .payday-status[data-result="shortfall"] { color: #ffce92; }
+
+.paycheck-circuit[data-demo="payday"] .circuit-wires [data-wire] { stroke: var(--signal); }
+.paycheck-circuit[data-demo="repair"] .circuit-wires [data-wire="savings"] { stroke: #ffc485; }
+.paycheck-circuit[data-demo="repair"] [data-branch="savings"] { border-color: #ffc485; }
+.paycheck-circuit[data-demo="repair"] [data-payday-amount="savings"] { color: #ffc485; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .paycheck-circuit[data-demo="routing"] .circuit-wires [data-wire] {
+    stroke: var(--signal);
+    animation: route-payday 680ms ease-out both;
+  }
+
+  .paycheck-circuit[data-demo="routing"] .circuit-wires [data-wire="savings"] { animation-delay: 170ms; }
+  .paycheck-circuit[data-demo="routing"] .circuit-wires [data-wire="investing"] { animation-delay: 340ms; }
+
+  .paycheck-circuit[data-demo="repair"] .circuit-wires [data-wire="savings"] {
+    animation: route-payday 560ms ease-out both;
+  }
+}
+
+@keyframes route-payday {
+  from { stroke-dasharray: 0 100; }
+  to { stroke-dasharray: 100 0; }
+}
