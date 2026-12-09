@@ -405,10 +405,12 @@
       signalCtx.setTransform(ratio, 0, 0, ratio, 0, 0);
     }
     const flightLimit = Math.max(0, document.documentElement.scrollHeight - height);
+    const flightStart = Math.min(flightLimit, Math.max(0,
+      panels[0].getBoundingClientRect().top + window.scrollY - height));
     const offsets = panels.map((panel, index) => index === 0 ? 0
-      : Math.max(0, panel.getBoundingClientRect().top + window.scrollY - height * .3));
+      : Math.max(0, panel.getBoundingClientRect().top + window.scrollY - height * .3 - flightStart));
     const last = Math.max(1, offsets.at(-1));
-    stops = offsets.map(offset => offset / last * flightLimit);
+    stops = offsets.map(offset => flightStart + offset / last * (flightLimit - flightStart));
     requestDraw();
   }
 

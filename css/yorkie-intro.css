@@ -1,0 +1,88 @@
+.yorkie-intro-stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: min(80svh, 50rem);
+  min-height: 18rem;
+  isolation: isolate;
+  overflow: clip;
+}
+
+.yorkie-intro.is-cinematic { height: 255svh; }
+
+.is-cinematic .yorkie-intro-stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+}
+
+.yorkie-intro-backdrop,
+.yorkie-intro-art {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.yorkie-intro-backdrop {
+  background: radial-gradient(ellipse at 50% 60%, #112127, #080f13 66%, #070d11);
+}
+
+.yorkie-intro-art img {
+  position: absolute;
+  top: 47%;
+  left: 50%;
+  translate: -50% -50%;
+  width: min(100vw, 94svh);
+  max-width: none;
+  height: auto;
+  mask-image: radial-gradient(ellipse closest-side, #000 76%, #000d 91%, transparent);
+}
+
+.yorkie-intro-art .yorkie-intro-portrait {
+  width: min(111vw, 87svh);
+  mask-image: radial-gradient(ellipse 66% 65% at 50% 48%, #000 63%, #000e 87%, transparent);
+}
+
+.yorkie-intro-art .yorkie-intro-eye {
+  opacity: 0;
+  width: min(128vw, 111svh);
+  mask-image: radial-gradient(ellipse closest-side, #000 83%, #000c 95%, transparent);
+}
+
+.yorkie-intro-art .yorkie-intro-die {
+  opacity: 0;
+  top: 50%;
+  width: max(106vw, 108svh);
+  mask-image: none;
+}
+
+.yorkie-intro-enter {
+  position: absolute;
+  bottom: max(1.5rem, 13svh);
+  padding: .7rem 1rem;
+  border: 1px solid #699286;
+  border-radius: 999px;
+  background: #0a171bea;
+  color: #f1f9f7;
+  font-size: .875rem;
+  font-weight: 650;
+}
+
+.yorkie-intro-enter:hover { background: #17322f; }
+.yorkie-intro-enter span { margin-inline-start: .35em; color: #a8f4d7; }
+
+.yorkie-intro-visible .yorkie-mascot,
+.yorkie-intro-visible .pointer-digits { visibility: hidden; }
+
+@media (max-width: 42rem) {
+  .yorkie-intro-enter { bottom: max(1.6rem, 23svh); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .yorkie-intro.is-cinematic { height: auto; }
+  .is-cinematic .yorkie-intro-stage { position: relative; height: min(70svh, 38rem); }
+}
+
+@media print {
+  .yorkie-intro { display: none; }
+}

@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="css/board-depth.css">
   <link rel="stylesheet" href="css/yorkie.css?v=2">
   <link rel="stylesheet" href="css/asic-flyover.css?v=2">
+  <link rel="stylesheet" href="css/yorkie-intro.css">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-RPZBM20WEE"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -25,10 +26,10 @@
     <canvas class="asic-flyover"></canvas>
     <canvas class="asic-signals"></canvas>
   </div>
-  <a class="skip" href="#main">Skip to content</a>
+  <a class="skip" href="#hero">Skip to content</a>
   <header class="site-header">
     <div class="wrap header-inner">
-      <a class="brand" href="#hero" aria-label="MoneyMovesHQ home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>MoneyMoves<span class="brand-hq">HQ</span></a>
+      <a class="brand" href="#yorkie-intro" aria-label="MoneyMovesHQ home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>MoneyMoves<span class="brand-hq">HQ</span></a>
       <nav aria-label="Main navigation">
         <a href="#payday-demo">Payday</a>
         <a href="#la-tanda">La Tanda</a>
@@ -40,7 +41,18 @@
   </header>
 
   <main id="main">
-    <section id="hero" class="hero" data-blueprint-lens>
+    <div class="yorkie-intro" id="yorkie-intro">
+      <div class="yorkie-intro-stage">
+        <div class="yorkie-intro-backdrop" aria-hidden="true"></div>
+        <div class="yorkie-intro-art" aria-hidden="true">
+          <img class="yorkie-intro-die" src="images/yorkie-asic.webp" width="720" height="720" alt="" decoding="async">
+          <img class="yorkie-intro-eye" src="images/yorkie-eye.webp" width="720" height="720" alt="" decoding="async">
+          <img class="yorkie-intro-portrait" src="images/yorkie-intro.webp" width="720" height="720" alt="" fetchpriority="high">
+        </div>
+        <a class="yorkie-intro-enter" href="#hero">Explore the site <span aria-hidden="true">↓</span></a>
+      </div>
+    </div>
+    <section id="hero" class="hero" tabindex="-1" data-blueprint-lens>
       <div class="blueprint-lens" aria-hidden="true"></div>
       <div class="wrap hero-inner exhibit-hero">
         <div class="exhibit-intro" data-exhibit-language>
@@ -237,6 +249,7 @@
   <script src="js/pointer-digits.js?v=3" defer></script>
   <script src="js/yorkie.js" defer></script>
   <script src="js/yorkie-scene.js?v=2" defer></script>
-  <script src="js/asic-flyover.js?v=4" defer></script>
+  <script src="js/yorkie-intro.js" defer></script>
+  <script src="js/asic-flyover.js?v=5" defer></script>
 </body>
 </html>
