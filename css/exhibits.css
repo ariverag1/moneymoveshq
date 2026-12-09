@@ -1,0 +1,118 @@
+.hero-inner.exhibit-hero {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+  padding-block: clamp(2.5rem, 5vw, 5rem);
+}
+
+.exhibit-intro { max-width: 55rem; }
+.exhibit-intro h1 { margin-block: .55rem 0; font-size: clamp(2.75rem, 6.4vw, 5.6rem); }
+.exhibit-options { display: flex; flex-wrap: wrap; gap: .4rem .9rem; align-items: center; }
+.language-toggle {
+  cursor: pointer;
+  padding: .5rem .8rem;
+  min-height: 2.75rem;
+  color: inherit;
+  background: transparent;
+  border: 1px solid currentColor;
+  border-radius: 6px;
+  font: 650 .9rem/1.2 system-ui, sans-serif;
+}
+
+.payday-workbench {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+  gap: clamp(1rem, 3vw, 2.3rem);
+  align-items: center;
+  margin-top: .9rem;
+}
+
+.payday-workbench .circuit-board { height: clamp(12rem, 23vw, 17rem); margin: 0; }
+.payday-console .exhibit-link { display: inline-block; margin-top: .85rem; color: #b9eae4; text-underline-offset: .22em; }
+.payday-console .circuit-readout { min-height: 0; }
+
+.tanda-section { background: #132a42; color: #f2fafc; }
+.tanda-section .eyebrow { color: #a4e8d9; }
+.tanda-heading { display: flex; align-items: center; gap: 1rem; justify-content: space-between; }
+.tanda-heading h2 { font-size: clamp(2.65rem, 5.5vw, 4.5rem); }
+.tanda-description { max-width: 44rem; margin-top: .65rem; color: #d3e4ef; }
+.tanda-workbench { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .85fr); align-items: center; gap: clamp(1.5rem, 5vw, 5rem); margin-top: 1.35rem; }
+.tanda-table {
+  position: relative;
+  width: min(100%, 25rem);
+  aspect-ratio: 1;
+  margin-inline: auto;
+  border: 1px solid #4e7189;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, transparent 39%, #4e7189 39.2% 39.5%, transparent 39.7%),
+    radial-gradient(circle, transparent 29%, #33536c 29.2% 29.5%, transparent 29.7%),
+    radial-gradient(circle, #416079 1px, transparent 1px) center / 15px 15px,
+    #10243a;
+}
+.tanda-spokes { position: absolute; inset: 0; width: 100%; height: 100%; }
+.tanda-spokes path { fill: none; stroke: #516f87; stroke-width: 2; vector-effect: non-scaling-stroke; }
+.tanda-spokes .is-paid { stroke: #a4e8d9; }
+.tanda-spokes .is-missed { stroke: #ffc185; stroke-dasharray: 4 5; }
+.tanda-pot, .tanda-table button { position: absolute; transform: translate(-50%, -50%); }
+.tanda-pot {
+  top: 50%;
+  left: 50%;
+  display: grid;
+  place-content: center;
+  width: clamp(4.8rem, 13vw, 6.5rem);
+  aspect-ratio: 1;
+  text-align: center;
+  border: 1px solid #79b9b4;
+  border-radius: 50%;
+  background: #142d43;
+  color: #baf6e4;
+  font: 650 .8rem/1.35 ui-monospace, monospace;
+}
+.tanda-pot strong { font-size: clamp(1.3rem, 3vw, 2rem); font-variant-numeric: tabular-nums; }
+.tanda-table button {
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid #82a3bb;
+  border-radius: 50%;
+  background: #17364e;
+  color: #f3fbfe;
+  cursor: pointer;
+  font: 750 1.05rem/1 ui-monospace, monospace;
+}
+.tanda-table button:hover, .tanda-table button[aria-pressed="true"] { border: 2px solid #b2f3e0; background: #2b5261; }
+.tanda-table button.is-recipient { box-shadow: 0 0 0 4px #a4e8d93b; }
+.tanda-table [data-seat="1"] { left: 50%; top: 12%; }
+.tanda-table [data-seat="2"] { left: 83%; top: 40%; }
+.tanda-table [data-seat="3"] { left: 72%; top: 80%; }
+.tanda-table [data-seat="4"] { left: 28%; top: 80%; }
+.tanda-table [data-seat="5"] { left: 17%; top: 40%; }
+.tanda-console { padding: clamp(1rem, 3vw, 1.6rem); border: 1px solid #456780; border-radius: 10px; background: #182f47; }
+.tanda-section :focus-visible { outline-color: #baf6e4; }
+.missed-toggle { display: flex; align-items: center; gap: .55rem; min-height: 2.75rem; font-size: .95rem; }
+.missed-toggle input { flex: 0 0 auto; width: 1rem; height: 1rem; accent-color: #ffc185; }
+.tanda-actions { display: flex; flex-wrap: wrap; gap: .6rem; margin-block: .8rem; }
+.tanda-actions button {
+  min-height: 2.75rem;
+  border: 1px solid #a4e8d9;
+  border-radius: 5px;
+  padding: .45rem .8rem;
+  background: #a4e8d9;
+  color: #10243a;
+  font: 700 .92rem/1.2 system-ui, sans-serif;
+  cursor: pointer;
+}
+.tanda-actions #tanda-reset { background: transparent; color: #ecf7fa; border-color: #7a9ab0; }
+.tanda-actions button[aria-disabled="true"] { opacity: .6; cursor: default; }
+#tanda-round { font-weight: 700; }
+#tanda-outcome { color: #d3e4ef; }
+.tanda-ledger { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; margin: .8rem 0; }
+.tanda-ledger div { background: #10243a; padding: .55rem .65rem; border-radius: 4px; }
+.tanda-ledger dt { color: #cce1ed; font-size: .85rem; }
+.tanda-ledger dd { margin: 0; color: #a4e8d9; font: 700 1.22rem/1.35 ui-monospace, monospace; }
+.tanda-takeaway { border-top: 1px solid #456780; padding-top: .75rem; }
+.tanda-takeaway summary { cursor: pointer; font-weight: 650; }
+.tanda-takeaway p { margin-top: .55rem; color: #d3e4ef; }
+
+@media (max-width: 720px) {
+  .payday-workbench, .tanda-workbench { grid-template-columns: minmax(0, 1fr); }
+}

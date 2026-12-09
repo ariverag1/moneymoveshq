@@ -27,7 +27,7 @@
     run.setAttribute('aria-disabled', 'false');
     running = false;
     repairControls.hidden = false;
-    status.textContent = 'Payday routed. Choose a starting emergency fund and test the repair.';
+    showPaydayStatus();
   }
 
   run.addEventListener('click', () => {
@@ -64,14 +64,22 @@
     frame = requestAnimationFrame(count);
   });
 
+  function showPaydayStatus() {
+    status.textContent = circuit.lang === 'es'
+      ? 'Sueldo repartido. Elige un fondo de emergencia y prueba la reparación.'
+      : 'Payday routed. Choose a starting emergency fund and test the repair.';
+  }
+
   function showRepair() {
     const balance = Number(fund.value) - repairCost;
     const covered = balance >= 0;
     circuit.dataset.demo = 'repair';
     status.dataset.result = covered ? 'covered' : 'shortfall';
-    status.textContent = covered
-      ? `Repair covered. ${dollars.format(balance)} left in the emergency fund.`
-      : `Repair shortfall: ${dollars.format(-balance)} still needed after using the emergency fund.`;
+    const amount = dollars.format(Math.abs(balance));
+    const messages = circuit.lang === 'es'
+      ? [`Reparación cubierta. Quedan ${amount} en el fondo de emergencia.`, `Faltan ${amount} después de usar el fondo de emergencia.`]
+      : [`Repair covered. ${amount} left in the emergency fund.`, `Repair shortfall: ${amount} still needed after using the emergency fund.`];
+    status.textContent = messages[covered ? 0 : 1];
   }
 
   repair.addEventListener('click', () => {
@@ -80,6 +88,10 @@
   });
   fund.addEventListener('change', () => {
     if (repaired) showRepair();
+  });
+  document.addEventListener('exhibit-language', () => {
+    if (repaired) showRepair();
+    else if (circuit.dataset.demo === 'payday') showPaydayStatus();
   });
   motion.addEventListener('change', () => {
     if (running && !motion.matches) finishPayday();

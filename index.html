@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="css/styles.css?v=4">
   <link rel="stylesheet" href="css/circuit.css?v=2">
   <link rel="stylesheet" href="css/blueprint-lens.css">
+  <link rel="stylesheet" href="css/exhibits.css">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-RPZBM20WEE"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -22,7 +23,8 @@
     <div class="wrap header-inner">
       <a class="brand" href="#hero" aria-label="MoneyMovesHQ home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>MoneyMoves<span class="brand-hq">HQ</span></a>
       <nav aria-label="Main navigation">
-        <a href="#teach">Topics</a>
+        <a href="#payday-demo">Payday</a>
+        <a href="#la-tanda">La Tanda</a>
         <a href="#starter">Starter guide</a>
         <a href="#speaking">Workshops</a>
         <a href="#contact" class="nav-contact">Contact</a>
@@ -33,47 +35,53 @@
   <main id="main">
     <section id="hero" class="hero" data-blueprint-lens>
       <div class="blueprint-lens" aria-hidden="true"></div>
-      <div class="wrap hero-inner">
-        <div>
-          <p class="eyebrow">Financial education for first-gen professionals</p>
-          <h1>Build wealth<br>by design.</h1>
-          <p class="hero-description">Make a plan for what you earn, what you save, and what you invest. Start with habits you can keep when life gets busy.</p>
-          <a class="button" href="#starter">Explore the free guide</a>
+      <div class="wrap hero-inner exhibit-hero">
+        <div class="exhibit-intro" data-exhibit-language>
+          <p class="eyebrow" data-es="Finanzas para la primera generación">Money skills for first-gen families</p>
+          <h1 data-es="Te acaban de pagar. ¿Y ahora qué?">You just got paid. What happens next?</h1>
         </div>
-        <aside id="payday-demo" class="money-checkin paycheck-circuit" aria-labelledby="checkin-title">
+        <aside data-exhibit-language id="payday-demo" class="money-checkin paycheck-circuit" aria-labelledby="checkin-title">
           <div class="circuit-header">
-            <h2 id="checkin-title">The paycheck circuit</h2>
-            <label class="blueprint-toggle"><input type="checkbox"> Blueprint view</label>
-          </div>
-          <p>Route a sample $1,000 paycheck, then test a $200 car repair.</p>
-          <div class="circuit-board">
-            <svg class="circuit-wires" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-              <path data-wire="bills" pathLength="100" d="M 22 50 H 40 L 51 18 H 78"/>
-              <path data-wire="savings" pathLength="100" d="M 22 50 H 78"/>
-              <path data-wire="investing" pathLength="100" d="M 22 50 H 40 L 51 82 H 78"/>
-              <path class="circuit-construction" d="M 22 4 V 96 M 40 4 V 96 M 51 4 V 96 M 66 4 V 96 M 3 18 H 97 M 3 50 H 97 M 3 82 H 97"/>
-            </svg>
-            <span class="circuit-input">Paycheck</span>
-            <button type="button" class="circuit-terminal" data-branch="bills" aria-controls="circuit-bills" aria-pressed="true">Bills<span class="payday-amount" data-payday-amount="bills" hidden></span></button>
-            <button type="button" class="circuit-terminal" data-branch="savings" aria-controls="circuit-savings" aria-pressed="false">Savings<span class="payday-amount" data-payday-amount="savings" hidden></span></button>
-            <button type="button" class="circuit-terminal" data-branch="investing" aria-controls="circuit-investing" aria-pressed="false">Investing<span class="payday-amount" data-payday-amount="investing" hidden></span></button>
-          </div>
-          <div class="payday-controls" hidden>
-            <button type="button" id="run-payday">Run payday</button>
-            <div class="repair-controls" hidden>
-              <label for="repair-fund">Emergency fund at time of repair</label>
-              <select id="repair-fund">
-                <option value="300">$300 saved</option>
-                <option value="50">$50 saved</option>
-              </select>
-              <button type="button" id="run-repair">Test $200 repair</button>
+            <h2 id="checkin-title" data-es="El circuito del sueldo">The Paycheck Circuit</h2>
+            <div class="exhibit-options">
+              <label class="blueprint-toggle"><input type="checkbox"> <span data-es="Vista de plano">Blueprint view</span></label>
+              <button type="button" class="language-toggle" lang="es" hidden>Español</button>
             </div>
-            <p id="payday-status" class="payday-status" role="status"></p>
           </div>
-          <div class="circuit-readout" aria-live="polite" aria-atomic="true">
-            <p id="circuit-bills"><strong>Bills.</strong> Set aside what’s due before your next payday, such as rent, utilities, and minimum payments.</p>
-            <p id="circuit-savings" hidden><strong>Savings.</strong> Put $25 from each of four paychecks into savings and you’ll have $100 set aside.</p>
-            <p id="circuit-investing" hidden><strong>Investing.</strong> Check which retirement options you have through work and how contributions would fit into your paycheck.</p>
+          <p class="circuit-instructions" data-es="Distribuye un sueldo de ejemplo de $1,000 y luego prueba una reparación de $200.">Route a sample $1,000 paycheck, then test a $200 car repair.</p>
+          <div class="payday-workbench">
+            <div class="circuit-board">
+              <svg class="circuit-wires" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                <path data-wire="bills" pathLength="100" d="M 22 50 H 40 L 51 18 H 78"/>
+                <path data-wire="savings" pathLength="100" d="M 22 50 H 78"/>
+                <path data-wire="investing" pathLength="100" d="M 22 50 H 40 L 51 82 H 78"/>
+                <path class="circuit-construction" d="M 22 4 V 96 M 40 4 V 96 M 51 4 V 96 M 66 4 V 96 M 3 18 H 97 M 3 50 H 97 M 3 82 H 97"/>
+              </svg>
+              <span class="circuit-input" data-es="Sueldo">Paycheck</span>
+              <button type="button" class="circuit-terminal" data-branch="bills" aria-controls="circuit-bills" aria-pressed="true"><span data-es="Gastos">Bills</span><span class="payday-amount" data-payday-amount="bills" hidden></span></button>
+              <button type="button" class="circuit-terminal" data-branch="savings" aria-controls="circuit-savings" aria-pressed="false"><span data-es="Ahorro">Savings</span><span class="payday-amount" data-payday-amount="savings" hidden></span></button>
+              <button type="button" class="circuit-terminal" data-branch="investing" aria-controls="circuit-investing" aria-pressed="false"><span data-es="Inversión">Investing</span><span class="payday-amount" data-payday-amount="investing" hidden></span></button>
+            </div>
+            <div class="payday-console">
+              <div class="payday-controls" hidden>
+                <button type="button" id="run-payday" data-es="Repartir sueldo">Run payday</button>
+                <div class="repair-controls" hidden>
+                  <label for="repair-fund" data-es="Fondo de emergencia antes de la reparación">Emergency fund at time of repair</label>
+                  <select id="repair-fund">
+                    <option value="300" data-es="$300 ahorrados">$300 saved</option>
+                    <option value="50" data-es="$50 ahorrados">$50 saved</option>
+                  </select>
+                  <button type="button" id="run-repair" data-es="Probar reparación de $200">Test $200 repair</button>
+                </div>
+                <p id="payday-status" class="payday-status" role="status"></p>
+              </div>
+              <div class="circuit-readout" aria-live="polite" aria-atomic="true">
+                <p id="circuit-bills" data-es="Gastos. Aparta lo que vence antes del próximo pago, como la renta, los servicios y los pagos mínimos.">Bills. Set aside what’s due before your next payday, such as rent, utilities, and minimum payments.</p>
+                <p id="circuit-savings" hidden data-es="Ahorro. Si apartas $25 de cada uno de cuatro pagos, tendrás $100 ahorrados.">Savings. Put $25 from each of four paychecks into savings and you’ll have $100 set aside.</p>
+                <p id="circuit-investing" hidden data-es="Inversión. Revisa las opciones de retiro en tu trabajo y cómo encajarían las aportaciones en tu sueldo.">Investing. Check which retirement options you have through work and how contributions would fit into your paycheck.</p>
+              </div>
+              <a class="exhibit-link" href="payday-checklist.html" data-es="Lista imprimible para el día de pago">Printable payday checklist</a>
+            </div>
           </div>
         </aside>
       </div>
@@ -86,6 +94,56 @@
       </svg>
       <p>Work ethic builds income. Systems build wealth.</p>
     </div>
+
+    <section id="la-tanda" class="section tanda-section" data-exhibit-language aria-labelledby="tanda-title">
+      <div class="wrap">
+        <div class="tanda-heading">
+          <div>
+            <p class="eyebrow" data-es="Círculo de ahorro">Savings circle</p>
+            <h2 id="tanda-title">La Tanda</h2>
+          </div>
+          <button type="button" class="language-toggle" lang="es" hidden>Español</button>
+        </div>
+        <p class="tanda-description" data-es="Cinco personas aportan $100 por ronda. En cada ronda, una recibe el total. Elige tu turno y compara qué cambia si cobras primero o al final.">Five people contribute $100 per round. One person takes the pot each round. Pick your turn and see what changes when you get paid first or last.</p>
+        <div class="tanda-workbench">
+          <div class="tanda-table">
+            <svg class="tanda-spokes" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+              <path data-seat-line="1" pathLength="100" d="M50 50 V12"/>
+              <path data-seat-line="2" pathLength="100" d="M50 50 L83 40"/>
+              <path data-seat-line="3" pathLength="100" d="M50 50 L72 80"/>
+              <path data-seat-line="4" pathLength="100" d="M50 50 L28 80"/>
+              <path data-seat-line="5" pathLength="100" d="M50 50 L17 40"/>
+            </svg>
+            <div class="tanda-pot" aria-hidden="true"><span data-es="TOTAL">POT</span><strong id="tanda-pot">$0</strong></div>
+            <button type="button" data-seat="1" aria-pressed="true" aria-label="Choose seat 1">1</button>
+            <button type="button" data-seat="2" aria-pressed="false" aria-label="Choose seat 2">2</button>
+            <button type="button" data-seat="3" aria-pressed="false" aria-label="Choose seat 3">3</button>
+            <button type="button" data-seat="4" aria-pressed="false" aria-label="Choose seat 4">4</button>
+            <button type="button" data-seat="5" aria-pressed="false" aria-label="Choose seat 5">5</button>
+          </div>
+          <div class="tanda-console">
+            <label class="missed-toggle"><input type="checkbox" id="tanda-missed"> <span data-es="La persona del turno 2 no aporta en la ronda 3">Seat 2 misses its round 3 payment</span></label>
+            <div class="tanda-actions">
+              <button type="button" id="tanda-next" data-es="Siguiente ronda">Next round</button>
+              <button type="button" id="tanda-reset" data-es="Reiniciar">Reset</button>
+            </div>
+            <div id="tanda-results" role="status" aria-atomic="true">
+              <p id="tanda-round">Round 0 of 5 · Your turn: 1</p>
+              <p id="tanda-outcome">Pick a seat, then start the first round.</p>
+              <dl class="tanda-ledger">
+                <div><dt data-es="Aportaste">You paid in</dt><dd id="tanda-paid">$0</dd></div>
+                <div><dt data-es="Recibiste">You received</dt><dd id="tanda-received">$0</dd></div>
+              </dl>
+            </div>
+            <details class="tanda-takeaway">
+              <summary data-es="Antes de entrar a una tanda">Before you join a tanda</summary>
+              <p data-es="Pregunta quién lleva el registro, en qué turno cobras y qué pasa si alguien se atrasa o deja de aportar. Revisa si puedes seguir pagando después de recibir tu turno.">Ask who keeps the records, when your payout comes, and what happens if someone pays late or stops paying. Check whether you can keep contributing after your turn.</p>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
 
     <section id="teach" class="section">
       <div class="wrap">
@@ -147,7 +205,8 @@
   </footer>
   <div class="pointer-digits" aria-hidden="true"></div>
   <script src="js/circuit.js" defer></script>
-  <script src="js/payday-demo.js" defer></script>
+  <script src="js/payday-demo.js?v=2" defer></script>
+  <script src="js/exhibits.js" defer></script>
   <script src="js/blueprint-lens.js" defer></script>
   <script src="js/pointer-digits.js?v=2" defer></script>
 </body>
