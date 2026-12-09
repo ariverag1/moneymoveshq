@@ -30,16 +30,16 @@
     face(target, [point(x, z, y), point(x + w, z, y), point(x + w, z + d, y), point(x, z + d, y)], fill, stroke);
   }
 
-  function route(points, color, carriesSignal = false) {
+  function route(points, color, channel = null) {
     const vertices = points.map(([x, z]) => point(x, z, .015));
     face(base, vertices, null, color);
-    if (!carriesSignal) return;
+    if (!channel) return;
     const distances = [0];
     vertices.slice(1).forEach((vertex, index) => {
       const previous = vertices[index];
       distances.push(distances.at(-1) + Math.hypot(vertex[0] - previous[0], vertex[2] - previous[2]));
     });
-    signalRoutes.push({ vertices, distances, length: distances.at(-1) });
+    signalRoutes.push({ vertices, distances, length: distances.at(-1), channel });
   }
 
   function block(x, z, w, d, height, top) {
@@ -110,7 +110,7 @@
       const jog = side * 0.6;
       for (let z = 9; z <= 99; z += 22) {
         route([[x, z], [x, z + 5], [x + jog, z + 6], [x + jog, z + 15],
-          [x, z + 16], [x, z + 21]], lane % 2 ? '#9c7655' : '#527e79', true);
+          [x, z + 16], [x, z + 21]], lane % 2 ? '#9c7655' : '#527e79', `${side}:${z}`);
       }
     }
   }
@@ -317,11 +317,27 @@
         }
         return chosen;
       });
+      const channels = new Map();
+      for (const candidate of available) {
+        const key = candidate.route.channel;
+        if (!channels.has(key)) channels.set(key, []);
+        channels.get(key).push(candidate);
+      }
+
       const now = performance.now();
-      for (let i = 0; i < 3 && available.length; i += 1) {
-        const [{ route, from }] = available.splice(Math.floor(Math.random() * available.length), 1);
-        pulses.push({ route, from, run: Math.min(8, route.length - from), start: now + i * 220,
-          duration: 800 + Math.random() * 450, color: Math.random() < .72 ? '#83f5d6' : '#f0bc7d' });
+      for (let burst = 0; burst < 2 && channels.size; burst += 1) {
+        const groups = [...channels.entries()];
+        const largest = Math.max(...groups.map(([, routes]) => routes.length));
+        const candidates = groups.filter(([, routes]) => routes.length >= Math.min(3, largest));
+        const [key, routes] = candidates[Math.floor(Math.random() * candidates.length)];
+        const color = burst === 0 ? '#83f5d6' : '#f0bc7d';
+        const duration = 950 + Math.random() * 260;
+        for (let lane = 0; lane < 3 && routes.length; lane += 1) {
+          const [{ route, from }] = routes.splice(Math.floor(Math.random() * routes.length), 1);
+          pulses.push({ route, from, run: Math.min(8, route.length - from), start: now + burst * 250 + lane * 63,
+            duration, color });
+        }
+        if (!routes.length || channels.size > 1) channels.delete(key);
       }
       signalFrame = requestAnimationFrame(animateSignals);
     }, delay);
