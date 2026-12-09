@@ -4,7 +4,7 @@
   isolation: isolate;
 }
 
-.asic-flyover {
+.asic-background {
   position: fixed;
   inset: 0;
   width: 100%;
@@ -13,6 +13,8 @@
   pointer-events: none;
   background: radial-gradient(ellipse at 58% 35%, #173449, #07131f 75%);
 }
+
+.asic-background canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 
 .asic-site .site-header { background: #07131feb; border-color: #274858; }
 .asic-site .nav-contact { border-color: #4a6f83; }
@@ -71,7 +73,7 @@
 .asic-site .blueprint-lens.is-active { opacity: .17; }
 
 @media print {
-  .asic-flyover, .asic-motion { display: none; }
+  .asic-background, .asic-motion { display: none; }
   .asic-site { color: #10233b; background: white; }
   .asic-site :is(.site-header, .hero, .exhibit-intro, #teach, .about, .resources, .site-footer) {
     color: #10233b;

@@ -2,6 +2,8 @@
   const canvas = document.querySelector('.asic-flyover');
   const ctx = canvas.getContext('2d', { alpha: false });
   if (!ctx) return;
+  const signals = document.querySelector('.asic-signals');
+  const signalCtx = signals.getContext('2d');
 
   const toggle = document.querySelector('.asic-motion');
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -17,6 +19,7 @@
 
   const base = [];
   const raised = [];
+  const signalRoutes = [];
   const point = (x, z, y = 0) => [x, y, z];
 
   function face(target, points, fill, stroke = null) {
@@ -27,8 +30,16 @@
     face(target, [point(x, z, y), point(x + w, z, y), point(x + w, z + d, y), point(x, z + d, y)], fill, stroke);
   }
 
-  function route(points, color) {
-    face(base, points.map(([x, z]) => point(x, z, .015)), null, color);
+  function route(points, color, carriesSignal = false) {
+    const vertices = points.map(([x, z]) => point(x, z, .015));
+    face(base, vertices, null, color);
+    if (!carriesSignal) return;
+    const distances = [0];
+    vertices.slice(1).forEach((vertex, index) => {
+      const previous = vertices[index];
+      distances.push(distances.at(-1) + Math.hypot(vertex[0] - previous[0], vertex[2] - previous[2]));
+    });
+    signalRoutes.push({ vertices, distances, length: distances.at(-1) });
   }
 
   function block(x, z, w, d, height, top) {
@@ -92,6 +103,18 @@
     route([[x, 7], [x, bend], [x + 6, bend + 6], [right - 8, bend + 6],
       [right, bend + 14], [right, 124]], bus % 3 === 0 ? '#9edbc6' : '#b28663');
   }
+  // Route these lanes through the open channels so pulses stay clear of raised blocks.
+  for (let lane = 0; lane < 5; lane += 1) {
+    for (const side of [-1, 1]) {
+      const x = side * (6 + lane * .34);
+      const jog = side * 0.6;
+      for (let z = 9; z <= 99; z += 22) {
+        route([[x, z], [x, z + 5], [x + jog, z + 6], [x + jog, z + 15],
+          [x, z + 16], [x, z + 21]], lane % 2 ? '#9c7655' : '#527e79', true);
+      }
+    }
+  }
+
   for (let z = 8; z < 122; z += 3.1) {
     for (const x of [-35.2, 34.2]) tile(base, x, z, 1.06, 1.5, .025, '#c69965', '#e4bf84');
   }
@@ -102,6 +125,10 @@
   let frame = 0;
   let paused = false;
   let camera;
+  let projection;
+  let timer;
+  let signalFrame = 0;
+  let pulses = [];
 
   function lerp(start, end, fraction) {
     return start + (end - start) * fraction;
@@ -152,6 +179,9 @@
     const yaw = { sin: Math.sin(active.yaw), cos: Math.cos(active.yaw) };
     const pitch = { sin: Math.sin(active.pitch), cos: Math.cos(active.pitch) };
     const focal = Math.max(height * .82, width * .56);
+    const toScreen = ([x, y, depth]) => [width * .52 + focal * x / depth, height * .49 - focal * y / depth];
+    const toCamera = vertex => cameraPoint(vertex, active, yaw, pitch);
+    projection = { toCamera, toScreen };
 
     const sky = ctx.createLinearGradient(0, 0, 0, height);
     sky.addColorStop(0, '#081523');
@@ -162,7 +192,7 @@
     ctx.lineJoin = 'round';
 
     function paint(surface) {
-      const vertices = surface.points.map(vertex => cameraPoint(vertex, active, yaw, pitch));
+      const vertices = surface.points.map(toCamera);
       const clipped = clipPlane(vertices, Boolean(surface.fill));
       if (clipped.length < 2) return;
       ctx.beginPath();
@@ -172,8 +202,7 @@
           penDown = false;
           continue;
         }
-        const sx = width * .52 + focal * vertex[0] / vertex[2];
-        const sy = height * .49 - focal * vertex[1] / vertex[2];
+        const [sx, sy] = toScreen(vertex);
         if (penDown) ctx.lineTo(sx, sy);
         else ctx.moveTo(sx, sy);
         penDown = true;
@@ -199,6 +228,111 @@
     fog.addColorStop(1, '#07131f85');
     ctx.fillStyle = fog;
     ctx.fillRect(0, 0, width, height);
+    if (pulses.length) drawSignals(performance.now());
+  }
+
+  function pointAlong(route, travel) {
+    const end = route.distances.findIndex(distance => distance >= travel);
+    if (end <= 0) return end === 0 ? route.vertices[0] : route.vertices.at(-1);
+    const start = route.distances[end - 1];
+    const amount = (travel - start) / (route.distances[end] - start);
+    return route.vertices[end - 1].map((axis, i) => lerp(axis, route.vertices[end][i], amount));
+  }
+
+  function activeSignals() {
+    return signalCtx && !paused && !reduce.matches && !document.hidden;
+  }
+
+  function drawSignals(now) {
+    signalCtx.clearRect(0, 0, width, height);
+    if (!projection) return;
+    const { toCamera, toScreen } = projection;
+    pulses = pulses.filter(pulse => now - pulse.start < pulse.duration);
+
+    for (const pulse of pulses) {
+      const progress = (now - pulse.start) / pulse.duration;
+      if (progress < 0) continue;
+      const distance = pulse.from + progress * pulse.run;
+      const tip = toCamera(pointAlong(pulse.route, distance));
+      if (tip[2] < .8) continue;
+      const opacity = Math.min(1, progress * 7, (1 - progress) * 6);
+      const trail = [];
+      for (let step = 9; step >= 0; step -= 1) {
+        trail.push(toCamera(pointAlong(pulse.route, Math.max(0, distance - step * .28))));
+      }
+
+      signalCtx.beginPath();
+      let penDown = false;
+      for (const vertex of clipPlane(trail, false)) {
+        if (!vertex) {
+          penDown = false;
+          continue;
+        }
+        const [x, y] = toScreen(vertex);
+        if (penDown) signalCtx.lineTo(x, y);
+        else signalCtx.moveTo(x, y);
+        penDown = true;
+      }
+
+      signalCtx.lineCap = 'round';
+      signalCtx.strokeStyle = pulse.color;
+      signalCtx.globalAlpha = .21 * opacity;
+      signalCtx.lineWidth = 6;
+      signalCtx.stroke();
+      signalCtx.globalAlpha = .92 * opacity;
+      signalCtx.lineWidth = 1.7;
+      signalCtx.stroke();
+      const [x, y] = toScreen(tip);
+      signalCtx.beginPath();
+      signalCtx.arc(x, y, 2, 0, Math.PI * 2);
+      signalCtx.fillStyle = '#f1fff9';
+      signalCtx.fill();
+    }
+    signalCtx.globalAlpha = 1;
+  }
+
+  function animateSignals(now) {
+    signalFrame = 0;
+    if (!activeSignals()) return;
+    drawSignals(now);
+    if (pulses.length) signalFrame = requestAnimationFrame(animateSignals);
+    else queueBurst(1100 + Math.random() * 2600);
+  }
+
+  function queueBurst(delay) {
+    timer = setTimeout(() => {
+      timer = undefined;
+      if (!activeSignals() || !projection) return;
+      const { toCamera, toScreen } = projection;
+      const available = signalRoutes.flatMap(route => {
+        const chosen = [];
+        for (const from of [3, 8, 13]) {
+          const vertex = toCamera(pointAlong(route, from));
+          if (vertex[2] < 1) continue;
+          const [x, y] = toScreen(vertex);
+          if (x > 14 && x < width - 14 && y > height * .3 && y < height - 28) {
+            chosen.push({ route, from });
+            break;
+          }
+        }
+        return chosen;
+      });
+      const now = performance.now();
+      for (let i = 0; i < 3 && available.length; i += 1) {
+        const [{ route, from }] = available.splice(Math.floor(Math.random() * available.length), 1);
+        pulses.push({ route, from, run: Math.min(8, route.length - from), start: now + i * 220,
+          duration: 800 + Math.random() * 450, color: Math.random() < .72 ? '#83f5d6' : '#f0bc7d' });
+      }
+      signalFrame = requestAnimationFrame(animateSignals);
+    }, delay);
+  }
+
+  function syncSignals() {
+    clearTimeout(timer);
+    cancelAnimationFrame(signalFrame);
+    pulses = [];
+    if (signalCtx) signalCtx.clearRect(0, 0, width || 0, height || 0);
+    if (activeSignals()) queueBurst(500);
   }
 
   function requestDraw() {
@@ -213,6 +347,11 @@
     canvas.width = Math.round(width * ratio);
     canvas.height = Math.round(height * ratio);
     ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+    if (signalCtx) {
+      signals.width = canvas.width;
+      signals.height = canvas.height;
+      signalCtx.setTransform(ratio, 0, 0, ratio, 0, 0);
+    }
     const flightLimit = Math.max(0, document.documentElement.scrollHeight - height);
     const offsets = panels.map((panel, index) => index === 0 ? 0
       : Math.max(0, panel.getBoundingClientRect().top + window.scrollY - height * .3));
@@ -234,6 +373,7 @@
   toggle.addEventListener('click', () => {
     paused = !paused;
     updateToggle();
+    syncSignals();
     requestDraw();
   });
   window.addEventListener('scroll', () => {
@@ -243,9 +383,12 @@
   window.addEventListener('resize', resize);
   reduce.addEventListener('change', () => {
     updateToggle();
+    syncSignals();
     requestDraw();
   });
+  document.addEventListener('visibilitychange', syncSignals);
   document.addEventListener('exhibit-language', updateToggle);
   updateToggle();
   resize();
+  syncSignals();
 })();
