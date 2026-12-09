@@ -12,7 +12,7 @@
   <link rel="stylesheet" href="css/board-depth.css">
   <link rel="stylesheet" href="css/yorkie.css?v=2">
   <link rel="stylesheet" href="css/asic-flyover.css?v=2">
-  <link rel="stylesheet" href="css/yorkie-intro.css">
+  <link rel="stylesheet" href="css/yorkie-intro.css?v=2">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-RPZBM20WEE"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -45,9 +45,13 @@
       <div class="yorkie-intro-stage">
         <div class="yorkie-intro-backdrop" aria-hidden="true"></div>
         <div class="yorkie-intro-art" aria-hidden="true">
-          <img class="yorkie-intro-die" src="images/yorkie-asic.webp" width="720" height="720" alt="" decoding="async">
-          <img class="yorkie-intro-eye" src="images/yorkie-eye.webp" width="720" height="720" alt="" decoding="async">
-          <img class="yorkie-intro-portrait" src="images/yorkie-intro.webp" width="720" height="720" alt="" fetchpriority="high">
+          <div class="yorkie-intro-scene">
+            <img class="yorkie-intro-portrait" src="images/yorkie-intro.webp" width="720" height="720" alt="" fetchpriority="high">
+            <span class="yorkie-intro-iris">
+              <img class="yorkie-intro-eye" src="images/yorkie-eye.webp" width="720" height="720" alt="" decoding="async">
+            </span>
+            <img class="yorkie-intro-die" src="images/yorkie-asic.webp" width="720" height="720" alt="" decoding="async">
+          </div>
         </div>
         <a class="yorkie-intro-enter" href="#hero">Explore the site <span aria-hidden="true">↓</span></a>
       </div>
@@ -249,7 +253,7 @@
   <script src="js/pointer-digits.js?v=3" defer></script>
   <script src="js/yorkie.js" defer></script>
   <script src="js/yorkie-scene.js?v=2" defer></script>
-  <script src="js/yorkie-intro.js" defer></script>
+  <script src="js/yorkie-intro.js?v=2" defer></script>
   <script src="js/asic-flyover.js?v=5" defer></script>
 </body>
 </html>

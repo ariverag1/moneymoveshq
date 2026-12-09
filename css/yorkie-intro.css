@@ -8,7 +8,7 @@
   overflow: clip;
 }
 
-.yorkie-intro.is-cinematic { height: 255svh; }
+.yorkie-intro.is-cinematic { height: 290svh; }
 
 .is-cinematic .yorkie-intro-stage {
   position: sticky;
@@ -27,33 +27,53 @@
   background: radial-gradient(ellipse at 50% 60%, #112127, #080f13 66%, #070d11);
 }
 
-.yorkie-intro-art img {
+.yorkie-intro-scene {
+  /* The three layers share the pupil of the right-hand eye in the portrait. */
+  --pupil-x: 63.6%;
+  --pupil-y: 36.1%;
+  --chip-size: 3.25%;
   position: absolute;
   top: 47%;
   left: 50%;
   translate: -50% -50%;
-  width: min(100vw, 94svh);
-  max-width: none;
-  height: auto;
-  mask-image: radial-gradient(ellipse closest-side, #000 76%, #000d 91%, transparent);
+  width: min(111vw, 87svh);
+  aspect-ratio: 1;
+  transform-origin: var(--pupil-x) var(--pupil-y);
 }
 
-.yorkie-intro-art .yorkie-intro-portrait {
-  width: min(111vw, 87svh);
+.yorkie-intro-scene img { display: block; width: 100%; max-width: none; height: auto; }
+
+.yorkie-intro-scene .yorkie-intro-portrait {
   mask-image: radial-gradient(ellipse 66% 65% at 50% 48%, #000 63%, #000e 87%, transparent);
 }
 
-.yorkie-intro-art .yorkie-intro-eye {
+.yorkie-intro-iris,
+.yorkie-intro-scene .yorkie-intro-die {
+  position: absolute;
+  top: var(--pupil-y);
+  left: var(--pupil-x);
+  translate: -50% -50%;
   opacity: 0;
-  width: min(128vw, 111svh);
-  mask-image: radial-gradient(ellipse closest-side, #000 83%, #000c 95%, transparent);
 }
 
-.yorkie-intro-art .yorkie-intro-die {
-  opacity: 0;
-  top: 50%;
-  width: max(106vw, 108svh);
-  mask-image: none;
+.yorkie-intro-iris {
+  width: 8.3%;
+  aspect-ratio: 1;
+  mask-image: radial-gradient(ellipse 37% 34%, #000 48%, #0009 77%, transparent);
+}
+
+.yorkie-intro-iris .yorkie-intro-eye { transform: translateX(-4%); }
+
+.yorkie-intro-iris::after {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 32% 30%, #071013 49%, #090b10c9 62%, transparent 100%);
+  content: "";
+}
+
+.yorkie-intro-scene .yorkie-intro-die {
+  width: var(--chip-size);
+  mask-image: radial-gradient(ellipse closest-side, #000 var(--reflection-core, 61%), transparent var(--reflection-edge, 100%));
 }
 
 .yorkie-intro-enter {
